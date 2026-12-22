@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#030811">
   <title>聖誕快樂 · 2026 冬夜星光聖誕樹</title>
-  <meta name="description" content="一棵會變身成 3D 愛心、宇宙星河與 2026 光雕的互動聖誕樹：可掛照片記憶球、許願星、聲控吹散星海，藏著 7 個冬夜彩蛋與電影運鏡模式。">
+  <meta name="description" content="一棵會變身成 3D 愛心、宇宙星河與 2026 光雕的互動聖誕樹：可掛照片記憶球、許願星、聲控吹散星海，藏著 8 個冬夜彩蛋與電影運鏡模式。">
   <style>
     :root {
       --bg-top: #030811;
@@ -148,6 +148,30 @@
       color: var(--muted);
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
       line-height: 1.5;
+    }
+
+    /* 「兩盞燈的相遇」詩句：疊在副標題原位逐字浮現，不佔用新版面 */
+    .subtitle-wrap { position: relative; }
+    .subtitle-wrap .subtitle { transition: opacity 0.7s ease; }
+    .subtitle-wrap.reciting #subtitleText { opacity: 0; }
+    .subtitle-wrap .poem-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      margin-top: 0;
+      font-family: "Songti TC", "Noto Serif TC", "PMingLiU", serif;
+      color: var(--accent);
+      opacity: 0;
+    }
+    .subtitle-wrap .poem-line.show { opacity: 1; }
+    .poem-line span {
+      opacity: 0;
+      animation: poemInk 1.1s ease forwards;
+    }
+    @keyframes poemInk {
+      from { opacity: 0; filter: blur(4px); }
+      to { opacity: 1; filter: blur(0); }
     }
 
     .to-badge {
@@ -728,14 +752,17 @@
       <span class="countdown-pill" id="countdownPill">計算倒數中…</span>
     </div>
     <div><h1 class="title" id="mainTitle" title="試著雙擊標題看看">Merry Christmas</h1></div>
-    <p class="subtitle" id="subtitleText">願這盞冬夜裡的微光，陪你暖暖走過這一年</p>
+    <div class="subtitle-wrap" id="subtitleWrap">
+      <p class="subtitle" id="subtitleText">願這盞冬夜裡的微光，陪你暖暖走過這一年</p>
+      <p class="subtitle poem-line" id="poemLine" aria-live="polite"></p>
+    </div>
     <div class="to-badge" id="toBadge" hidden></div>
   </header>
 
   <div class="corner-left">
     <button class="egg-pill" id="eggBtn" title="查看冬夜隱藏彩蛋線索">
       <span class="spark-glyph">✦</span>
-      <span id="eggCountLabel">彩蛋 0/7</span>
+      <span id="eggCountLabel">彩蛋 0/8</span>
     </button>
   </div>
 
@@ -852,8 +879,8 @@
   <!-- Modal 3: Easter Egg Codex -->
   <div class="modal-backdrop" id="eggModal" aria-hidden="true">
     <div class="modal" role="dialog" aria-labelledby="eggModalTitle">
-      <h2 id="eggModalTitle">冬夜彩蛋圖鑑（<span id="eggModalCount">0/7</span>）</h2>
-      <p>這棵聖誕樹藏了 7 個驚喜彩蛋，全解鎖會放壓軸煙火！快發給朋友一起挑戰找齊吧。</p>
+      <h2 id="eggModalTitle">冬夜彩蛋圖鑑（<span id="eggModalCount">0/8</span>）</h2>
+      <p>這棵聖誕樹藏了 8 個驚喜彩蛋，全解鎖會放壓軸煙火！快發給朋友一起挑戰找齊吧。</p>
       <ul class="egg-list" id="eggList"></ul>
       <div class="modal-actions">
         <button class="btn btn-primary" data-close="eggModal">繼續探索</button>
@@ -988,7 +1015,7 @@
     '禮物 5｜願每個看似平凡的日子裡，都藏著一份剛好的驚喜。'
   ];
 
-  /* ---------- 7 Easter Eggs ---------- */
+  /* ---------- 8 個冬夜彩蛋 ---------- */
   const EGG_DEFS = [
     { id: 'star_meteor', title: '流星雨許願夜', clue: '對著樹頂最亮的那顆星，試著連續輕點 3 下。' },
     { id: 'moon_sleigh', title: '月下馴鹿雪橇', clue: '左上角夜空掛著一彎新月，輕點它看看會飛來什麼？' },
@@ -996,7 +1023,8 @@
     { id: 'all_gifts', title: '拆完所有樹下禮物', clue: '樹下藏著 5 個禮物盒，把每一個都點開讀完祝福。' },
     { id: 'secret_aurora', title: '喚醒隱藏配色「極光」', clue: '長按聖誕樹 1 秒不放（或在鍵盤敲出 xmas / 2026）。' },
     { id: 'golden_confetti', title: '金粉緞帶慶典雨', clue: '試著雙擊最上方的「Merry Christmas」標題。' },
-    { id: 'dandelion_blow', title: '吹散星海蒲公英', clue: '開右上角麥克風對它吹一口氣（或連點樹下雪地光圈 3 下）。' }
+    { id: 'dandelion_blow', title: '吹散星海蒲公英', clue: '開右上角麥克風對它吹一口氣（或連點樹下雪地光圈 3 下）。' },
+    { id: 'two_lanterns', title: '兩盞燈的相遇', clue: '雪地兩側的遠方，各有一扇亮著的小窗。輕點其中一扇，等一場相遇。' }
   ];
 
   const unlockedEggs = new Set();
@@ -1616,6 +1644,7 @@
 
   /* ---------- Director 18s Showreel Choreography ---------- */
   function startDirectorMode() {
+    resetReunion(); // 運鏡開始時，讓「兩盞燈的相遇」安靜退場
     document.body.classList.add('director-mode');
     director = { active: true, t: 0, cues: {} };
     morphIndex = 0;
@@ -2187,6 +2216,402 @@
     ctx.restore();
   }
 
+  /* ---------- 第 8 個彩蛋：兩盞燈的相遇 ----------
+     兩間小屋各走出一個提燈的人，在樹前相遇；雪停在半空，
+     兩盞燈沿著樹上原有的兩道光帶盤旋而上，最後成為夜空裡互相環繞的雙星。
+     所有位置都由時間即時推算，因此旋轉視角、縮放、改變視窗大小時都會跟著走。 */
+  const REUNION = { meet: 7, climb: 9.2, top: 14.2, fly: 14.6, sky: 16.2, end: 19 };
+  const REUNION_POEM = [
+    { at: 0.3, text: '兩扇遠遠的窗，在同一個夜裡亮著' },
+    { at: 3.7, text: '雪很深，還是有人一步一步走向你' },
+    { at: 7.3, text: '相遇的那一秒，連雪都捨不得落下' },
+    { at: 10.4, text: '原來繞樹而上的兩道光，是走向彼此的路' },
+    { at: 15.0, text: '從此夜空多了一對，互相環繞的星' }
+  ];
+  const REUNION_COATS = ['#a8434f', '#4f7396'];
+  const twinEarned = () => (unlockedEggs.has('two_lanterns') ? 1 : 0);
+  const reunion = { state: 'idle', t: 0, line: -1, cues: {}, names: ['', ''], twin: twinEarned() };
+  let snowClock = 0;
+
+  const subtitleWrap = document.getElementById('subtitleWrap');
+  const poemLineEl = document.getElementById('poemLine');
+
+  const clamp01 = v => Math.max(0, Math.min(1, v));
+  const smooth = v => { const c = clamp01(v); return c * c * (3 - 2 * c); };
+  const mix = (a, b, u) => a + (b - a) * u;
+
+  // 預先烘焙燈火光暈，避免每一格都重建漸層
+  const lanternGlows = ['255, 214, 136', '184, 224, 255'].map((rgb) => {
+    const off = document.createElement('canvas');
+    off.width = off.height = 96;
+    const gctx = off.getContext('2d');
+    const g = gctx.createRadialGradient(48, 48, 0, 48, 48, 48);
+    g.addColorStop(0, 'rgba(255, 255, 255, 1)');
+    g.addColorStop(0.1, `rgba(${rgb}, 0.92)`);
+    g.addColorStop(0.32, `rgba(${rgb}, 0.26)`);
+    g.addColorStop(1, `rgba(${rgb}, 0)`);
+    gctx.fillStyle = g;
+    gctx.fillRect(0, 0, 96, 96);
+    return off;
+  });
+
+  function drawGlow(i, x, y, dia, alpha) {
+    if (alpha <= 0.004) return;
+    ctx.globalAlpha = Math.min(1, alpha);
+    ctx.drawImage(lanternGlows[i], x - dia / 2, y - dia / 2, dia, dia);
+  }
+
+  function cabinAnchor(side) {
+    const a = cabinWindows[side * 2], b = cabinWindows[side * 2 + 1];
+    const x = (a.fx + b.fx) * 0.5 * width;
+    return { x, y: originY + 1.07 * treeScale - 4 + Math.sin(x * 0.0045 + 0.6) * 6 };
+  }
+
+  function twinStarPos() {
+    return { x: width - moonPos.x, y: moonPos.y + 14 };
+  }
+
+  // 人物高度，以及 s = 0（家門口）到 1（樹前）的雪地路徑
+  const walkerHeight = () => Math.max(25, Math.min(38, treeScale * 0.16));
+  function walkerPos(side, s) {
+    const door = cabinAnchor(side);
+    const h = walkerHeight();
+    const dir = side === 0 ? 1 : -1;
+    const close = smooth((reunion.t - REUNION.climb - 0.6) / 2);
+    const gap = h * mix(0.36, 0.19, close);
+    const meetY = Math.min(height - 112, project(0, -1.12, 0).sy + treeScale * 0.3);
+    return {
+      x: mix(door.x, originX - dir * gap, s),
+      y: mix(door.y + 6, meetY, Math.sin(Math.pow(s, 0.75) * Math.PI / 2)),
+      h: h * mix(0.42, 1, Math.pow(s, 0.7)),
+      dir, close
+    };
+  }
+  const walkProgress = () => {
+    const u = clamp01((reunion.t - 0.5) / (REUNION.meet - 0.5));
+    return u * 0.55 + smooth(u) * 0.45;
+  };
+
+  function lanternPos(side) {
+    const w = walkerPos(side, walkProgress());
+    return { x: w.x + w.dir * w.h * 0.27, y: w.y - w.h * 0.34 };
+  }
+
+  // 燈火沿光帶盤旋而上：與樹上緞帶共用同一條雙螺旋
+  function climbPos(side, u) {
+    const t = mix(0.02, 0.97, clamp01((u - 0.1) / 0.84));
+    const ang = t * 4.6 * Math.PI * 2 + side * Math.PI;
+    const r = Math.pow(1 - t, 0.86) * 0.86;
+    const p = project(Math.cos(ang) * r, -0.94 + t * 1.88, Math.sin(ang) * r);
+    const leave = 1 - smooth(u / 0.14);        // 剛離開提燈的程度
+    const arrive = smooth((u - 0.9) / 0.1);    // 抵達頂星的程度
+    let x = p.sx, y = p.sy;
+    if (leave > 0) {
+      const l = lanternPos(side);
+      x = mix(x, l.x, leave); y = mix(y, l.y, leave);
+    }
+    x = mix(x, starHit.x, arrive); y = mix(y, starHit.y, arrive);
+    return { x, y, front: Math.max(leave, arrive, clamp01(0.75 - p.rz * 0.9)) };
+  }
+
+  function recite(idx) {
+    reunion.line = idx;
+    poemLineEl.textContent = '';
+    poemLineEl.classList.toggle('show', idx >= 0);
+    subtitleWrap.classList.toggle('reciting', idx >= 0);
+    if (idx < 0) return;
+    Array.from(REUNION_POEM[idx].text).forEach((ch, i) => {
+      const sp = document.createElement('span');
+      sp.textContent = ch;
+      sp.style.animationDelay = `${i * 0.075}s`;
+      poemLineEl.appendChild(sp);
+    });
+  }
+
+  function resetReunion() {
+    reunion.state = 'idle';
+    reunion.t = 0;
+    reunion.cues = {};
+    reunion.twin = twinEarned();
+    recite(-1);
+  }
+
+  function startReunion() {
+    if (reunion.state === 'playing') return;
+    resetReunion();
+    reunion.state = 'playing';
+    reunion.twin = 0;
+    // 若祝福卡填了名字，兩盞燈就帶著寄件人與收件人的名字
+    const params = new URLSearchParams(location.hash.replace(/^#/, ''));
+    reunion.names = ['from', 'to'].map((k) => {
+      const chars = Array.from((params.get(k) || '').trim());
+      return chars.length > 8 ? chars.slice(0, 8).join('') + '…' : chars.join('');
+    });
+    wishToast.classList.remove('show');
+    if (morphIndex !== 0) setMorphShape(0, true);
+    playSfx('chime');
+  }
+
+  function reunionCue(name, at, fn) {
+    if (reunion.t >= at && !reunion.cues[name]) { reunion.cues[name] = true; fn(); }
+  }
+
+  function updateReunion(dt) {
+    if (reunion.state !== 'playing') return;
+    reunion.t += dt;
+    for (let i = REUNION_POEM.length - 1; i > reunion.line; i--) {
+      if (reunion.t >= REUNION_POEM[i].at) { recite(i); break; }
+    }
+    // 相遇時的兩下心跳
+    reunionCue('beat1', REUNION.meet, () => { audioBeat = Math.max(audioBeat, 0.6); playSfx('chime'); });
+    reunionCue('beat2', REUNION.meet + 0.42, () => { audioBeat = Math.max(audioBeat, 0.85); });
+    reunionCue('climb', REUNION.climb, () => playSfx('spark'));
+    reunionCue('top', REUNION.top, () => {
+      audioBeat = 1;
+      auroraBoost = 1;
+      spawnBurst(starHit.x, starHit.y, 46, 200);
+      playSfx('spark');
+    });
+    reunionCue('sky', REUNION.sky, () => {
+      const c = twinStarPos();
+      reunion.twin = 1;
+      spawnBurst(c.x, c.y, 14, 60);
+      unlockEgg('two_lanterns', '他們把燈送給了夜空，留下來陪你看樹');
+    });
+    if (reunion.t >= REUNION.end) {
+      reunion.state = 'together';
+      recite(-1);
+    }
+  }
+
+  // 相遇後約兩秒，漫天的雪停在半空
+  function reunionSnowFlow() {
+    if (reunion.state !== 'playing') return 1;
+    const stop = smooth((reunion.t - REUNION.meet + 0.35) / 0.35);
+    const go = smooth((reunion.t - REUNION.climb + 0.2) / 1.2);
+    return 1 - stop * (1 - go);
+  }
+
+  // 尚未發現時，小窗會輕輕呼吸作為線索；完成後夜空留下雙星
+  function drawReunionSky(time) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const found = unlockedEggs.has('two_lanterns');
+    const door = reunion.state === 'playing' ? 1 - smooth((reunion.t - 1) / 2.5) : 0;
+    for (let i = 0; i < 2; i++) {
+      const w = cabinAnchor(i);
+      const breath = (found ? 0.14 : 0.36) + (found ? 0.05 : 0.2) * Math.sin(time * 1.5 + i * Math.PI);
+      drawGlow(0, w.x, w.y, 34 + door * 34, breath + door * 0.5);
+    }
+    if (reunion.twin > 0) {
+      const c = twinStarPos();
+      for (let i = 0; i < 2; i++) {
+        const a = time * 0.7 + i * Math.PI;
+        drawGlow(i, c.x + Math.cos(a) * 7.5, c.y + Math.sin(a) * 3.6, 25 + Math.sin(a) * 4, 0.86 + 0.12 * Math.sin(time * 2.1 + i));
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawReunionFootprints() {
+    if (reunion.state === 'idle') return;
+    const reached = walkProgress();
+    const warm = smooth((reunion.t - REUNION.meet) / 0.8) * (1 - 0.75 * smooth((reunion.t - 11) / 5));
+    ctx.save();
+    ctx.fillStyle = '#ffe2a6';
+    ctx.globalAlpha = 0.26 + 0.5 * warm;
+    const steps = 26;
+    for (let side = 0; side < 2; side++) {
+      for (let i = 1; i < steps; i++) {
+        const s = i / steps;
+        if (s > reached - 0.015) break;
+        const p = walkerPos(side, s);
+        const foot = (i % 2 ? 1 : -1) * p.h * 0.05;
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y + foot, p.h * 0.065, p.h * 0.03, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawWalker(side) {
+    const s = walkProgress();
+    const { x, y, h, dir, close } = walkerPos(side, s);
+    const walking = s < 1;
+    const phase = s * 13 * Math.PI;
+    const stride = walking ? Math.sin(phase) * h * 0.09 : 0;
+    const bob = walking ? Math.abs(Math.cos(phase)) * h * 0.025 : 0;
+    const appear = smooth((reunion.t - 0.4) / 0.9);
+    const held = 1 - smooth((reunion.t - REUNION.climb) / 0.5); // 燈還在手上的程度
+    const coat = REUNION_COATS[side];
+
+    ctx.save();
+    ctx.globalAlpha = appear;
+    ctx.translate(x, y);
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.36)';
+    ctx.beginPath(); ctx.ellipse(0, 0, h * 0.24, h * 0.055, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.scale(dir, 1);
+    ctx.rotate(close * 0.07);
+    ctx.translate(0, -bob);
+    ctx.lineCap = 'round';
+
+    // 靴子
+    ctx.strokeStyle = '#2a1d1a';
+    ctx.lineWidth = h * 0.075;
+    ctx.beginPath();
+    ctx.moveTo(-h * 0.05, -h * 0.2); ctx.lineTo(-h * 0.05 + stride, -h * 0.02);
+    ctx.moveTo(h * 0.05, -h * 0.2); ctx.lineTo(h * 0.05 - stride, -h * 0.02);
+    ctx.stroke();
+
+    // 大衣：朝向燈火的那一側被照亮
+    const cg = ctx.createLinearGradient(-h * 0.2, 0, h * 0.2, 0);
+    cg.addColorStop(0, '#141a24');
+    cg.addColorStop(0.45, coat);
+    cg.addColorStop(1, side === 0 ? '#f0b98a' : '#c4dcec');
+    ctx.fillStyle = cg;
+    ctx.beginPath();
+    ctx.moveTo(-h * 0.09, -h * 0.68);
+    ctx.quadraticCurveTo(-h * 0.17, -h * 0.4, -h * 0.19, -h * 0.13);
+    ctx.quadraticCurveTo(0, -h * 0.08, h * 0.19, -h * 0.13);
+    ctx.quadraticCurveTo(h * 0.16, -h * 0.4, h * 0.09, -h * 0.68);
+    ctx.closePath(); ctx.fill();
+
+    // 臉、毛帽與輕輕飄動的圍巾
+    ctx.fillStyle = '#f6d6b2';
+    ctx.beginPath(); ctx.arc(h * 0.015, -h * 0.78, h * 0.115, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = coat;
+    ctx.beginPath(); ctx.arc(0, -h * 0.805, h * 0.125, Math.PI * 0.95, Math.PI * 1.98); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fff6e2';
+    ctx.beginPath(); ctx.arc(-h * 0.02, -h * 0.945, h * 0.04, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#fff0cf';
+    ctx.lineWidth = h * 0.06;
+    ctx.beginPath();
+    ctx.moveTo(h * 0.07, -h * 0.665); ctx.lineTo(-h * 0.08, -h * 0.665);
+    ctx.quadraticCurveTo(-h * 0.16, -h * 0.64, -h * 0.2, -h * (0.56 + 0.04 * Math.sin(elapsed * 3 + side)));
+    ctx.stroke();
+
+    // 手臂：先提著燈，把燈送出去之後改為牽手
+    ctx.strokeStyle = coat;
+    ctx.lineWidth = h * 0.065;
+    ctx.beginPath();
+    ctx.moveTo(h * 0.06, -h * 0.56);
+    ctx.lineTo(h * mix(0.19, 0.27, held), -h * mix(0.33, 0.46, held));
+    ctx.stroke();
+    if (held > 0.01) {
+      ctx.globalAlpha = appear * held;
+      ctx.strokeStyle = '#e8c583';
+      ctx.lineWidth = Math.max(0.8, h * 0.025);
+      ctx.strokeRect(h * 0.225, -h * 0.4, h * 0.09, h * 0.12);
+    }
+    ctx.restore();
+
+    // 手中的燈火
+    const l = lanternPos(side);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const flicker = 0.92 + 0.08 * Math.sin(elapsed * 7 + side * 2);
+    drawGlow(side, l.x, l.y - bob, h * 2.5 * flicker, appear * held);
+    ctx.restore();
+
+    // 祝福卡上的名字，淡淡浮在各自頭頂
+    const name = reunion.names[side];
+    const nameAlpha = smooth((reunion.t - 1.2) / 1) * (1 - smooth((reunion.t - 10) / 1.2));
+    if (name && nameAlpha > 0.01) {
+      ctx.save();
+      ctx.font = '12px "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif';
+      ctx.textAlign = side === 0 ? 'right' : 'left';
+      const tw = ctx.measureText(name).width;
+      const tx = side === 0 ? Math.max(tw + 10, x) : Math.min(width - tw - 10, x);
+      ctx.globalAlpha = nameAlpha * 0.9;
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+      ctx.shadowBlur = 5;
+      ctx.fillStyle = '#fff3d6';
+      ctx.fillText(name, tx, y - h * 1.12);
+      ctx.restore();
+    }
+  }
+
+  function drawReunion() {
+    if (reunion.state === 'idle') return;
+    const t = reunion.t;
+    const climb = clamp01((t - REUNION.climb) / (REUNION.top - REUNION.climb));
+
+    // 四周先暗下來，再隨燈火上升，由下而上把樹重新照亮
+    const dim = 0.5 * smooth(t / 1.6) * (1 - smooth((t - REUNION.top) / 0.7));
+    if (dim > 0.004) {
+      ctx.save();
+      ctx.globalAlpha = dim;
+      let shade = '#02060c';
+      if (climb > 0) {
+        const edge = mix(height + 90, starHit.y - 60, smooth(climb));
+        shade = ctx.createLinearGradient(0, edge - 90, 0, edge + 90);
+        shade.addColorStop(0, 'rgba(2, 6, 12, 1)');
+        shade.addColorStop(1, 'rgba(2, 6, 12, 0)');
+      }
+      ctx.fillStyle = shade;
+      ctx.fillRect(0, 0, width, height);
+      ctx.restore();
+    }
+
+    // 相遇的光在雪地上漾開
+    const since = t - REUNION.meet;
+    if (since > 0) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const m = walkerPos(0, 1);
+      const bloom = smooth(since / 0.7) * mix(1, 0.32, smooth((since - 2) / 3));
+      drawGlow(0, originX, m.y - m.h * 0.4, m.h * 6, bloom * 0.6);
+      ctx.strokeStyle = '#ffe2a6';
+      ctx.lineWidth = 1.4;
+      for (let i = 0; i < 2; i++) {
+        const k = (since - i * 0.42) / 2.4;
+        if (k <= 0 || k >= 1) continue;
+        const e = 1 - Math.pow(1 - k, 3);
+        ctx.globalAlpha = (1 - k) * (1 - k) * 0.7;
+        ctx.beginPath();
+        ctx.ellipse(originX, m.y, e * treeScale * 1.25, e * treeScale * 0.2, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    drawWalker(0);
+    drawWalker(1);
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    if (climb > 0 && climb < 1) {
+      for (let side = 0; side < 2; side++) {
+        for (let k = 30; k >= 0; k--) {
+          const u = climb - k * 0.0042;
+          if (u <= 0) continue;
+          const p = climbPos(side, u);
+          const tail = 1 - k / 31;
+          drawGlow(side, p.x, p.y, k === 0 ? 58 : 7 + 15 * tail, (k === 0 ? 1 : tail * tail * 0.7) * mix(0.22, 1, p.front));
+        }
+      }
+    }
+    // 自樹頂飛向夜空，成為雙星
+    if (t > REUNION.fly && t < REUNION.sky) {
+      const c = twinStarPos();
+      const f = (t - REUNION.fly) / (REUNION.sky - REUNION.fly);
+      for (let k = 20; k >= 0; k--) {
+        const raw = f - k * 0.013;
+        if (raw <= 0) continue;
+        const e = smooth(raw);
+        const x = mix(starHit.x, c.x, e);
+        const y = mix(starHit.y, c.y, e) - Math.sin(e * Math.PI) * Math.min(46, height * 0.05);
+        const tail = 1 - k / 21;
+        for (let side = 0; side < 2; side++) {
+          const a = elapsed * 0.7 + side * Math.PI + (1 - raw) * 9;
+          drawGlow(side, x + Math.cos(a) * 7.5, y + Math.sin(a) * 3.6, k === 0 ? 34 : 5 + 11 * tail, k === 0 ? 1 : tail * tail * 0.55);
+        }
+      }
+    }
+    ctx.restore();
+  }
+
   /* ---------- Main Render Loop ---------- */
   let lastTs = performance.now();
   let elapsed = 0;
@@ -2243,11 +2668,14 @@
     }
 
     // Update snow
-    const snowBoost = 1 + snowSwirl * 2.1;
+    updateReunion(dt);
+    const snowFlow = reunionSnowFlow();
+    snowClock += dt * snowFlow;
+    const snowBoost = (1 + snowSwirl * 2.1) * snowFlow;
     for (let i = 0; i < snow.length; i++) {
       const f = snow[i];
       f.y += f.vy * dt * snowBoost;
-      f.x += (f.vx + snowSwirl * 0.06 * (velY >= 0 ? 1 : -1)) * dt;
+      f.x += (f.vx + snowSwirl * 0.06 * (velY >= 0 ? 1 : -1)) * dt * snowFlow;
       if (f.y > 1.06) { f.y = -0.05; f.x = Math.random() * 1.2 - 0.1; }
     }
 
@@ -2284,9 +2712,11 @@
     }
 
     drawBackground(elapsed);
+    drawReunionSky(elapsed);
     drawMeteors(dt);
     drawSleigh(dt, elapsed);
     drawSnowGround(elapsed);
+    drawReunionFootprints();
 
     // Depth-sorted 3D items
     const drawList = [];
@@ -2453,7 +2883,8 @@
       ctx.restore();
     }
 
-    drawSnowflakes(elapsed);
+    drawReunion();
+    drawSnowflakes(snowClock);
     drawConfetti(dt);
     drawLongPressRing();
 
@@ -2603,6 +3034,15 @@
       } else {
         showWish(`${GIFT_WISHES[g.id]}（已拆 ${openedCount}/${gifts.length}）`, 4200);
       }
+      return;
+    }
+
+    // 遠方小屋的窗（第 8 個彩蛋：兩盞燈的相遇）
+    if ([0, 1].some((side) => {
+      const w = cabinAnchor(side);
+      return Math.hypot(cx - w.x, cy - w.y) <= 30;
+    })) {
+      startReunion();
       return;
     }
 
