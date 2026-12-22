@@ -669,51 +669,131 @@
 
     .tier-list {
       display: grid;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 7px;
+      margin-bottom: 10px;
+      max-height: 245px;
+      overflow-y: auto;
+      padding-right: 2px;
     }
     .tier-card {
-      padding: 11px 13px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 245, 224, 0.16);
+      padding: 9px 12px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 245, 224, 0.14);
       background: rgba(255, 255, 255, 0.03);
       cursor: pointer;
       transition: border-color 0.2s ease, background 0.2s ease;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 10px;
     }
     .tier-card.selected {
       border-color: var(--accent);
-      background: rgba(243, 208, 133, 0.12);
+      background: rgba(243, 208, 133, 0.13);
     }
+    .tier-check {
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(255, 245, 224, 0.32);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: transparent;
+      transition: all 0.2s ease;
+    }
+    .tier-card.selected .tier-check {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #1a1106;
+      font-weight: 700;
+    }
+    .tier-info { flex: 1 1 auto; min-width: 0; }
     .tier-card strong {
       display: block;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--ivory);
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
     .tier-card small {
       display: block;
-      font-size: 12px;
-      line-height: 1.45;
+      font-size: 11.5px;
+      line-height: 1.4;
       color: var(--muted);
     }
     .tier-price {
       flex: 0 0 auto;
       text-align: right;
       font-weight: 700;
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--accent);
       white-space: nowrap;
     }
-    .tier-price span {
-      display: block;
-      font-size: 11px;
-      font-weight: 400;
-      color: var(--muted);
+    .cart-bar {
+      padding: 10px 13px;
+      border-radius: 13px;
+      border: 1px solid rgba(243, 208, 133, 0.34);
+      background: rgba(243, 208, 133, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
     }
+    .cart-bar strong { color: var(--accent); font-size: 14px; }
+    .cart-bar .cart-tip { color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+    .cart-all-btn {
+      flex: 0 0 auto;
+      border: 1px solid rgba(243, 208, 133, 0.55);
+      background: rgba(243, 208, 133, 0.16);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cart-all-btn:hover { background: rgba(243, 208, 133, 0.28); }
+
+    /* Auto Gift Show Floating Pill */
+    .autoshow-bar {
+      position: fixed;
+      top: max(62px, calc(env(safe-area-inset-top) + 54px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 24;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 201, 122, 0.42);
+      background: rgba(8, 17, 30, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: #ffefc8;
+      white-space: nowrap;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+    .autoshow-bar[hidden] { display: none; }
+    .autoshow-bar button {
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff6df;
+      font-family: inherit;
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .autoshow-bar button:hover { background: rgba(244, 201, 122, 0.28); }
 
     .qr-box {
       text-align: center;
@@ -1598,6 +1678,12 @@
     <button id="previewExitBtn" style="background:rgba(255,255,255,0.14);color:#fff8ea">退出預覽</button>
   </div>
 
+  <!-- Auto Gift Choreography Status Pill -->
+  <div class="autoshow-bar" id="autoShowBar" hidden>
+    <span id="autoShowLabel">✦ 專屬冬夜演出中</span>
+    <button id="autoShowSkipBtn">略過連播 ▸</button>
+  </div>
+
   <!-- Gift #1 Poetic Caption -->
   <div class="snow-name-caption" id="snowNameCaption"></div>
 
@@ -1777,51 +1863,87 @@
         </div>
       </div>
 
-      <!-- Paid Gift Studio Tab (Gemini x Claude Curated Romantic Effects) -->
+      <!-- Paid Gift Studio Tab (Gemini x Claude 7 Sub-1-Yuan Auto-Play Gifts) -->
       <div class="tab-panel" id="paidGiftTab">
-        <p>加購電影級專屬特效並<strong>提前封存</strong>（12/25 00:00 自動為對方解鎖），可先免費完整預覽，滿意再付款！</p>
+        <p style="margin-bottom:10px">單款只要 <strong>¥0.52～¥0.99</strong>，自由多選加購，<strong>滿 ¥2.99 自動封頂 7 款全送</strong>！對方一打開聖誕樹就會自動依序連播全部特效，可先免費預覽。</p>
 
         <div class="who-chips" id="whoChips">
-          <button class="who-chip active" data-who="bundle">✦ 全部都要（最划算）</button>
-          <button class="who-chip" data-who="crush">♥ 送暗戀對象</button>
-          <button class="who-chip" data-who="lover">✦ 送情侶伴侶</button>
-          <button class="who-chip" data-who="friend">❄ 送好友閨蜜</button>
+          <button class="who-chip active" data-who="all7">✦ 7 款全包 ¥2.99</button>
+          <button class="who-chip" data-who="crush">♥ 暗戀推薦</button>
+          <button class="who-chip" data-who="lover">✦ 情侶推薦</button>
+          <button class="who-chip" data-who="friend">❄ 朋友推薦</button>
         </div>
 
         <div class="tier-list" id="tierList">
-          <div class="tier-card selected" data-sku="bundle_all">
-            <div>
-              <strong>整夜全包禮盒（3 款全解鎖・推薦）</strong>
-              <small>雪停名字漫天 ＋ 心跳暗語長按顯影 ＋ 極光雙子流星雨署名星燈</small>
-            </div>
-            <div class="tier-price">¥19.9<span>US$3.99</span></div>
-          </div>
-          <div class="tier-card" data-sku="snow_name">
-            <div>
+          <div class="tier-card selected" data-gift="snow_name">
+            <span class="tier-check">✓</span>
+            <div class="tier-info">
               <strong>❄ 雪停的三秒・名字漫天</strong>
-              <small>漫天大雪定格半空，雪花聚攏在夜空拼出對方的專屬名字</small>
+              <small>飄雪驟停半空，晶瑩雪星聚攏在夜空拼出對方名字</small>
             </div>
-            <div class="tier-price">¥9.9<span>US$1.99</span></div>
+            <div class="tier-price">¥0.66</div>
           </div>
-          <div class="tier-card" data-sku="heartbeat_secret">
-            <div>
-              <strong>♥ 沒說出口的那句・心跳暗語</strong>
-              <small>樹燈熄滅只留一盞心燈，對方長按聽見心跳聲，秘密話才逐字顯影</small>
+          <div class="tier-card selected" data-gift="star_line">
+            <span class="tier-check">✓</span>
+            <div class="tier-info">
+              <strong>✧ 我們的星座・專屬星圖</strong>
+              <small>8 顆香檳金星點逐顆響起五聲音階，連成你們專屬星座</small>
             </div>
-            <div class="tier-price">¥9.9<span>US$1.99</span></div>
+            <div class="tier-price">¥0.66</div>
           </div>
-          <div class="tier-card" data-sku="aurora_meteor">
-            <div>
+          <div class="tier-card selected" data-gift="rose_snow">
+            <span class="tier-check">✓</span>
+            <div class="tier-info">
+              <strong>❀ 碎金流雪・香檳雪花雨</strong>
+              <small>香檳金與珍珠米白六角晶雪旋舞飄落，披上電影暖光</small>
+            </div>
+            <div class="tier-price">¥0.52</div>
+          </div>
+          <div class="tier-card selected" data-gift="sky_lantern">
+            <span class="tier-check">✓</span>
+            <div class="tier-info">
+              <strong>🏮 冬夜祈願天燈・滿城燈火</strong>
+              <small>三層景深 16 盞暖光天燈冉冉升空，主燈寫著你的心願</small>
+            </div>
+            <div class="tier-price">¥0.88</div>
+          </div>
+          <div class="tier-card selected" data-gift="aurora_meteor">
+            <span class="tier-check">✓</span>
+            <div class="tier-info">
               <strong>✦ 極光雙子流星雨・署名星燈</strong>
-              <small>喚醒極光幻紫夜空＋26 道雙子流星雨＋雙人署名星燈長駐夜空</small>
+              <small>極光幻紫天幕＋24 道雙子流星＋雙人署名星燈長駐夜空</small>
             </div>
-            <div class="tier-price">¥9.9<span>US$1.99</span></div>
+            <div class="tier-price">¥0.99</div>
           </div>
+          <div class="tier-card selected" data-gift="gold_firework">
+            <span class="tier-check">✓</span>
+            <div class="tier-info">
+              <strong>🎆 香檳金垂柳煙火・落成署名</strong>
+              <small>三發慢速優雅香檳金垂柳煙火綻放樹頂，落成暖金署名</small>
+            </div>
+            <div class="tier-price">¥0.99</div>
+          </div>
+          <div class="tier-card selected" data-gift="heartbeat_secret">
+            <span class="tier-check">✓</span>
+            <div class="tier-info">
+              <strong>♥ 沒說出口的那句・心跳暗語</strong>
+              <small>壓軸互動！長按暖紅心燈聽見心跳聲，秘密話逐字顯影</small>
+            </div>
+            <div class="tier-price">¥0.52</div>
+          </div>
+        </div>
+
+        <div class="cart-bar" id="cartBar">
+          <div>
+            <strong id="cartTotalText">已達 ¥2.99 封頂！7 款全解鎖</strong>
+            <div class="cart-tip" id="cartTipText">原價 ¥5.22 · 對方一打開即自動依序演出</div>
+          </div>
+          <button class="cart-all-btn" id="cartSelectAllBtn">全選 7 款</button>
         </div>
 
         <div class="field-row">
           <div class="field">
-            <label for="giftTo">收件人名字（必填，用於特效呈現）</label>
+            <label for="giftTo">收件人名字（必填，用於特效拼字與署名）</label>
             <input id="giftTo" type="text" maxlength="16" placeholder="例如：小美">
           </div>
           <div class="field">
@@ -1830,16 +1952,16 @@
           </div>
         </div>
         <div class="field">
-          <label for="giftMsg">開場祝福語（最多 80 字）</label>
+          <label for="giftMsg">開場祝福語／天燈心願（最多 80 字）</label>
           <input id="giftMsg" type="text" maxlength="80" placeholder="願每個冬夜，都有星光陪著你">
         </div>
         <div class="field" id="giftSecretField">
-          <label for="giftSecret">沒說出口的那句話（長按樹心才顯影，最多 48 字）</label>
+          <label for="giftSecret">沒說出口的那句話（壓軸長按心燈顯影，最多 48 字）</label>
           <input id="giftSecret" type="text" maxlength="48" placeholder="例如：其實今年最幸運的事，就是遇見你">
         </div>
 
         <div class="modal-actions">
-          <button class="btn" id="giftPreviewBtn">免費預覽特效</button>
+          <button class="btn" id="giftPreviewBtn">免費預覽連播</button>
           <button class="btn" data-close="cardModal">關閉</button>
           <button class="btn btn-primary" id="giftCheckoutOpenBtn">去結帳封存連結</button>
         </div>
@@ -2772,6 +2894,13 @@
       cancelAnimationFrame(introRafId);
       introOverlay.classList.add('hidden');
       introOverlay.classList.remove('fading-out');
+      // 收件人一走進 3D 聖誕樹，若連結帶有已驗章（或預覽）專屬禮物，1.1 秒後自動依序連播！
+      if ((activePaidGift.verified || activePaidGift.previewing) && activePaidGift.gifts.length && !activePaidGift.autoPlayed) {
+        activePaidGift.autoPlayed = true;
+        setTimeout(() => {
+          if (!introActive && !christmasLocked) startAutoGiftShow();
+        }, 1150);
+      }
     }, 1180);
   }
 
@@ -5972,18 +6101,34 @@
   }
 
   /* =========================================================================
-     PAID GIFTS: ECDSA P-256 VERIFICATION, 3 BESPOKE EFFECTS & DUAL CHECKOUT
+     PAID GIFTS: 7 SUB-1-YUAN EFFECTS, AUTO-PLAY CHOREOGRAPHY, ECDSA & CHECKOUT
      ========================================================================= */
+  const GIFT_ORDER = [
+    'snow_name',
+    'star_line',
+    'rose_snow',
+    'sky_lantern',
+    'aurora_meteor',
+    'gold_firework',
+    'heartbeat_secret'
+  ];
+
+  const GIFT_CATALOG = {
+    snow_name:        { fen: 66, btn: '❄ 雪停名字',   title: '雪停的三秒・名字漫天',   durMs: 8200 },
+    star_line:        { fen: 66, btn: '✧ 專屬星座',   title: '我們的星座・專屬星圖',   durMs: 7600 },
+    rose_snow:        { fen: 52, btn: '❀ 香檳晶雪',   title: '碎金流雪・香檳雪花雨',   durMs: 6800 },
+    sky_lantern:      { fen: 88, btn: '🏮 祈願天燈',  title: '冬夜祈願天燈・滿城燈火', durMs: 8600 },
+    aurora_meteor:    { fen: 99, btn: '✦ 極光流星雨', title: '極光雙子流星雨・署名星燈', durMs: 8400 },
+    gold_firework:    { fen: 99, btn: '🎆 垂柳煙火',  title: '香檳金垂柳煙火・落成署名', durMs: 8400 },
+    heartbeat_secret: { fen: 52, btn: '♥ 心跳暗語',   title: '沒說出口的那句・心跳暗語', durMs: 0 }
+  };
+
+  const CAP_FEN = 299; // 滿 ¥2.99 自動封頂，7 款全帶走！
+
   const PAYMENT_CONFIG = {
-    // 填上你的 Cloudflare Worker 網域（例如 "https://pay.yourdomain.com"）即啟用 Stripe 自動結帳
+    // 填上你的 Cloudflare Worker 網域（例如 "https://pay.yourdomain.com"）即啟用 Stripe 國際全包（US$1.99）自動結帳
     workerBaseUrl: '',
-    prices: {
-      bundle_all:       { cny: '¥19.9', usd: 'US$3.99', label: '整夜全包禮盒（3 款特效）', gifts: ['snow_name', 'heartbeat_secret', 'aurora_meteor'] },
-      snow_name:        { cny: '¥9.9',  usd: 'US$1.99', label: '雪停的三秒・名字漫天', gifts: ['snow_name'] },
-      heartbeat_secret: { cny: '¥9.9',  usd: 'US$1.99', label: '沒說出口的那句・心跳暗語', gifts: ['heartbeat_secret'] },
-      aurora_meteor:    { cny: '¥9.9',  usd: 'US$1.99', label: '極光雙子流星雨・署名星燈', gifts: ['aurora_meteor'] }
-    },
-    // ECDSA P-256 公鑰（僅供瀏覽器本機驗章，公開安全；私鑰存於 ~/.config/christmas-tree/ecdsa-private.jwk）
+    stripeBundleUsd: 'US$1.99',
     publicJwk: {
       kty: 'EC',
       crv: 'P-256',
@@ -5992,21 +6137,30 @@
     }
   };
 
-  const GIFT_META = {
-    snow_name:        { btn: '❄ 雪停的名字' },
-    heartbeat_secret: { btn: '♥ 心跳暗語' },
-    aurora_meteor:    { btn: '✦ 極光流星雨' }
-  };
-
   const activePaidGift = {
     verified: false,
     previewing: false,
+    autoPlayed: false,
     gifts: [],
     secret: '',
     to: '',
     from: '',
     oid: ''
   };
+
+  function calcCartPricing(selectedList) {
+    const valid = GIFT_ORDER.filter(id => selectedList.includes(id));
+    const rawFen = valid.reduce((s, id) => s + GIFT_CATALOG[id].fen, 0);
+    const capped = rawFen >= CAP_FEN || valid.length === GIFT_ORDER.length;
+    const finalFen = capped ? CAP_FEN : rawFen;
+    const finalGifts = capped ? GIFT_ORDER.slice() : valid;
+    const toCapFen = Math.max(0, CAP_FEN - rawFen);
+    return { rawFen, finalFen, capped, finalGifts, toCapFen };
+  }
+
+  function formatFen(fen) {
+    return '¥' + (fen / 100).toFixed(2);
+  }
 
   function b64uToBytes(str) {
     const std = str.replace(/-/g, '+').replace(/_/g, '/');
@@ -6057,28 +6211,45 @@
   const giftTray = document.getElementById('giftTray');
   const previewBanner = document.getElementById('previewBanner');
   const snowNameCaption = document.getElementById('snowNameCaption');
+  const autoShowBar = document.getElementById('autoShowBar');
+  const autoShowLabel = document.getElementById('autoShowLabel');
+  const autoShowSkipBtn = document.getElementById('autoShowSkipBtn');
 
   function renderGiftTray() {
     giftTray.innerHTML = '';
-    const list = (activePaidGift.verified || activePaidGift.previewing) ? activePaidGift.gifts : [];
-    if (!list.length) {
+    const rawList = (activePaidGift.verified || activePaidGift.previewing) ? activePaidGift.gifts : [];
+    const ordered = GIFT_ORDER.filter(id => rawList.includes(id));
+    if (!ordered.length) {
       giftTray.hidden = true;
       return;
     }
-    list.forEach((gid) => {
-      const meta = GIFT_META[gid];
+    ordered.forEach((gid) => {
+      const meta = GIFT_CATALOG[gid];
       if (!meta) return;
       const b = document.createElement('button');
       b.className = 'gift-trigger';
       b.textContent = meta.btn;
-      b.addEventListener('click', () => triggerPaidGiftEffect(gid));
+      b.addEventListener('click', () => {
+        stopAutoGiftShow();
+        triggerPaidGiftEffect(gid);
+      });
       giftTray.appendChild(b);
     });
     giftTray.hidden = false;
   }
 
-  /* ---------- Effect 1: 雪停的三秒・名字漫天 (snow_name) ---------- */
-  const snowNameFx = { active: false, t: 0, dur: 9.2, pts: [], name: '' };
+  function clearVisualPaidEffects() {
+    snowNameFx.active = false;
+    starLineFx.active = false;
+    roseSnowFx.active = false;
+    skyLanternFx.active = false;
+    goldFireworkFx.active = false;
+    snowNameCaption.classList.remove('show');
+    closeHeartbeatSecret();
+  }
+
+  /* ---------- Effect 1: ❄ 雪停的三秒・名字漫天 (snow_name) ---------- */
+  const snowNameFx = { active: false, t: 0, dur: 8.0, pts: [], name: '' };
 
   function sampleNameSnowCoords(name) {
     const label = (name || '你').trim().slice(0, 10) || '你';
@@ -6093,20 +6264,18 @@
     c.font = `400 ${fontSize}px "Songti TC", "Noto Serif TC", "PingFang TC", Georgia, serif`;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    // Add generous spacing between characters so every stroke reads crisply
     const spaced = label.length <= 4 ? Array.from(label).join(' ') : label;
     c.fillText(spaced, cw / 2, ch / 2 + 4);
     const data = c.getImageData(0, 0, cw, ch).data;
     const raw = [];
-    const step = 4;
-    for (let y = 0; y < ch; y += step) {
-      for (let x = 0; x < cw; x += step) {
+    for (let y = 0; y < ch; y += 4) {
+      for (let x = 0; x < cw; x += 4) {
         if (data[(y * cw + x) * 4] > 140) {
           raw.push([(x - cw / 2) / (cw * 0.5), (y - ch / 2) / (cw * 0.5)]);
         }
       }
     }
-    const maxPts = 320;
+    const maxPts = 300;
     const picked = [];
     const stride = Math.max(1, raw.length / maxPts);
     for (let i = 0; i < raw.length && picked.length < maxPts; i += stride) {
@@ -6125,7 +6294,7 @@
 
   function startSnowNameEffect() {
     ensureSharedAudio();
-    closeHeartbeatSecret();
+    clearVisualPaidEffects();
     const who = activePaidGift.to || greetingState.to || '你';
     snowNameFx.name = who;
     snowNameFx.pts = sampleNameSnowCoords(who);
@@ -6134,18 +6303,119 @@
     snowNameCaption.textContent = `雪停了，這三秒只屬於 ${who}`;
     snowNameCaption.classList.add('show');
     if (audioCtx) {
-      [392.0, 493.88, 587.33, 783.99].forEach((f, idx) => chime(f, 0.055, 2.6, idx * 0.14));
+      [392.0, 493.88, 587.33, 783.99].forEach((f, idx) => chime(f, 0.055, 2.4, idx * 0.14));
     }
   }
 
-  /* ---------- Effect 3: 極光雙子流星雨・署名星燈 (aurora_meteor) ---------- */
+  /* ---------- Effect 2: ✧ 我們的星座・專屬星圖 (star_line) ---------- */
+  const starLineFx = { active: false, t: 0, dur: 7.4, stars: [], label: '', sounded: 0 };
+
+  function startStarLineEffect() {
+    ensureSharedAudio();
+    clearVisualPaidEffects();
+    const fromN = activePaidGift.from || greetingState.from || '我';
+    const toN = activePaidGift.to || greetingState.to || '你';
+    const key = fromN + '✦' + toN + '2026';
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < key.length; i++) {
+      h ^= key.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    const rn = () => { h = (h * 1664525 + 1013904223) >>> 0; return h / 4294967296; };
+
+    // 8 balanced constellation stars arching cleanly in the upper night sky above the tree
+    const count = 8;
+    const stars = [];
+    for (let i = 0; i < count; i++) {
+      const u = i / (count - 1);
+      const x = 0.16 + u * 0.68 + (rn() - 0.5) * 0.06;
+      const arch = Math.sin(u * Math.PI) * 0.08;
+      const y = 0.29 - arch + (rn() - 0.5) * 0.11;
+      stars.push({ x, y, r: 2.3 + rn() * 2.0, ph: rn() * Math.PI * 2 });
+    }
+    starLineFx.stars = stars;
+    starLineFx.label = `${fromN} & ${toN} 座 · 2026 冬夜星圖`;
+    starLineFx.t = 0;
+    starLineFx.sounded = 0;
+    starLineFx.active = true;
+    snowNameCaption.textContent = starLineFx.label;
+    snowNameCaption.classList.add('show');
+  }
+
+  /* ---------- Effect 3: ❀ 碎金流雪・香檳雪花雨 (rose_snow) ---------- */
+  const roseSnowFx = { active: false, t: 0, dur: 6.6, flakes: [] };
+
+  function startRoseSnowEffect() {
+    ensureSharedAudio();
+    clearVisualPaidEffects();
+    const flakes = [];
+    for (let i = 0; i < 68; i++) {
+      flakes.push({
+        x: Math.random(),
+        y: -0.15 - Math.random() * 0.85,
+        vy: 0.075 + Math.random() * 0.085,
+        swayA: 0.015 + Math.random() * 0.025,
+        swayF: 0.9 + Math.random() * 1.4,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 2.2,
+        size: 5 + Math.random() * 8.5,
+        gold: Math.random() < 0.68,
+        ph: Math.random() * Math.PI * 2
+      });
+    }
+    roseSnowFx.flakes = flakes;
+    roseSnowFx.t = 0;
+    roseSnowFx.active = true;
+    snowNameCaption.textContent = '香檳金的雪，正為你悄悄落下';
+    snowNameCaption.classList.add('show');
+    if (audioCtx) {
+      [587.33, 739.99, 880.0, 1174.66].forEach((f, idx) => chime(f, 0.048, 2.2, idx * 0.18));
+    }
+  }
+
+  /* ---------- Effect 4: 🏮 冬夜祈願天燈・滿城燈火 (sky_lantern) ---------- */
+  const skyLanternFx = { active: false, t: 0, dur: 8.4, lanterns: [], wishText: '' };
+
+  function startSkyLanternEffect() {
+    ensureSharedAudio();
+    clearVisualPaidEffects();
+    const lanterns = [];
+    // 15 background/mid depth lanterns + 1 hero foreground lantern carrying the wish
+    for (let i = 0; i < 16; i++) {
+      const isHero = i === 15;
+      const depth = isHero ? 1.0 : (i < 7 ? 0.38 + Math.random() * 0.2 : 0.62 + Math.random() * 0.22);
+      lanterns.push({
+        isHero,
+        depth,
+        x: isHero ? 0.50 : (0.08 + Math.random() * 0.84),
+        y: isHero ? 1.06 : (0.96 + Math.random() * 0.55),
+        vy: isHero ? 0.095 : (0.055 + depth * 0.065),
+        swayA: isHero ? 0.014 : (0.01 + Math.random() * 0.022),
+        swayF: 0.6 + Math.random() * 0.8,
+        ph: Math.random() * Math.PI * 2,
+        w: isHero ? 44 : (14 + depth * 22),
+        h: isHero ? 56 : (18 + depth * 28)
+      });
+    }
+    lanterns.sort((a, b) => a.depth - b.depth);
+    skyLanternFx.lanterns = lanterns;
+    const rawMsg = (greetingState.msg || '願你平安順心').trim();
+    skyLanternFx.wishText = rawMsg.length > 12 ? rawMsg.slice(0, 12) + '…' : rawMsg;
+    skyLanternFx.t = 0;
+    skyLanternFx.active = true;
+    snowNameCaption.textContent = '滿城燈火升空，這一盞寫著給你的願望';
+    snowNameCaption.classList.add('show');
+    if (audioCtx) {
+      [392.0, 523.25, 659.25, 783.99, 987.77].forEach((f, idx) => chime(f, 0.052, 2.5, idx * 0.16));
+    }
+  }
+
+  /* ---------- Effect 5: ✦ 極光雙子流星雨・署名星燈 (aurora_meteor) ---------- */
   const signedLanternFx = { active: false, t: 0, label: '' };
 
   function startAuroraMeteorEffect() {
     ensureSharedAudio();
-    closeHeartbeatSecret();
-    snowNameFx.active = false;
-    snowNameCaption.classList.remove('show');
+    clearVisualPaidEffects();
     auroraThemeBtn.hidden = false;
     setTheme('aurora', true);
     auroraBoost = 1.65;
@@ -6161,10 +6431,48 @@
     if (audioCtx) {
       [587.33, 659.25, 783.99, 987.77, 1174.66].forEach((f, idx) => chime(f, 0.07, 1.8, idx * 0.11));
     }
-    showWish(`✦ 極光與雙子流星雨已為「${signedLanternFx.label}」點亮夜空`, 4200);
+    snowNameCaption.textContent = `極光與雙子流星雨，為「${signedLanternFx.label}」點亮夜空`;
+    snowNameCaption.classList.add('show');
+    setTimeout(() => { if (!snowNameFx.active && !starLineFx.active && !roseSnowFx.active && !skyLanternFx.active && !goldFireworkFx.active) snowNameCaption.classList.remove('show'); }, 6500);
   }
 
-  /* ---------- Effect 2: 沒說出口的那句・心跳暗語 (heartbeat_secret) ---------- */
+  /* ---------- Effect 6: 🎆 香檳金垂柳煙火・落成署名 (gold_firework) ---------- */
+  const goldFireworkFx = { active: false, t: 0, dur: 8.2, sparks: [], fired: [false, false, false], signText: '' };
+
+  function launchWillowBurst(cx, cy, count = 64) {
+    const cols = ['#fff8e6', '#f6d88b', '#e6b85c', '#fff2cc'];
+    for (let i = 0; i < count; i++) {
+      const ang = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.14;
+      const spd = 45 + Math.random() * 145;
+      goldFireworkFx.sparks.push({
+        x: cx, y: cy, px: cx, py: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 22,
+        life: 0,
+        maxLife: 2.6 + Math.random() * 1.4,
+        size: 1.4 + Math.random() * 1.8,
+        col: cols[Math.floor(Math.random() * cols.length)]
+      });
+    }
+    if (audioCtx) {
+      [783.99, 987.77, 1174.66].forEach((f, idx) => chime(f, 0.06, 1.6, idx * 0.07));
+    }
+  }
+
+  function startGoldFireworkEffect() {
+    ensureSharedAudio();
+    clearVisualPaidEffects();
+    goldFireworkFx.sparks = [];
+    goldFireworkFx.fired = [false, false, false];
+    goldFireworkFx.t = 0;
+    const fromN = activePaidGift.from || greetingState.from || '我';
+    goldFireworkFx.signText = `From ${fromN} · Merry Christmas`;
+    goldFireworkFx.active = true;
+    snowNameCaption.textContent = '香檳金垂柳煙火，為今晚畫下最溫柔的句點';
+    snowNameCaption.classList.add('show');
+  }
+
+  /* ---------- Effect 7: ♥ 沒說出口的那句・心跳暗語 (heartbeat_secret) ---------- */
   const heartbeatStage = document.getElementById('heartbeatStage');
   const hbLampBtn = document.getElementById('hbLampBtn');
   const hbProgArc = document.getElementById('hbProgArc');
@@ -6205,6 +6513,12 @@
 
   function startHeartbeatSecretEffect() {
     ensureSharedAudio();
+    snowNameFx.active = false;
+    starLineFx.active = false;
+    roseSnowFx.active = false;
+    skyLanternFx.active = false;
+    goldFireworkFx.active = false;
+    snowNameCaption.classList.remove('show');
     hbState.open = true;
     hbState.holding = false;
     hbState.prog = 0;
@@ -6249,31 +6563,146 @@
 
   function triggerPaidGiftEffect(gid) {
     if (gid === 'snow_name') startSnowNameEffect();
-    else if (gid === 'heartbeat_secret') startHeartbeatSecretEffect();
+    else if (gid === 'star_line') startStarLineEffect();
+    else if (gid === 'rose_snow') startRoseSnowEffect();
+    else if (gid === 'sky_lantern') startSkyLanternEffect();
     else if (gid === 'aurora_meteor') startAuroraMeteorEffect();
+    else if (gid === 'gold_firework') startGoldFireworkEffect();
+    else if (gid === 'heartbeat_secret') startHeartbeatSecretEffect();
   }
+
+  /* ---------- Automatic Choreography Player (收件人一打開就自動連播！) ---------- */
+  let autoShowTimer = 0;
+  let autoShowQueue = [];
+  let autoShowIdx = 0;
+  let autoShowRunning = false;
+
+  function stopAutoGiftShow() {
+    autoShowRunning = false;
+    clearTimeout(autoShowTimer);
+    autoShowBar.hidden = true;
+  }
+
+  function runNextAutoGift() {
+    if (!autoShowRunning) return;
+    if (autoShowIdx >= autoShowQueue.length) {
+      stopAutoGiftShow();
+      showWish('✦ 專屬禮物演出完畢！點下方金色按鈕可隨時重播', 3800);
+      return;
+    }
+    const gid = autoShowQueue[autoShowIdx];
+    const meta = GIFT_CATALOG[gid];
+    autoShowLabel.textContent = `✦ 專屬演出 (${autoShowIdx + 1}/${autoShowQueue.length}) · ${meta.btn}`;
+    autoShowBar.hidden = false;
+    triggerPaidGiftEffect(gid);
+    autoShowIdx++;
+
+    // Heartbeat secret is interactive finale: stop auto-timer and let recipient hold at their own pace
+    if (gid === 'heartbeat_secret' || meta.durMs <= 0) {
+      autoShowRunning = false;
+      autoShowBar.hidden = true;
+      return;
+    }
+    autoShowTimer = setTimeout(runNextAutoGift, meta.durMs + 500);
+  }
+
+  function startAutoGiftShow() {
+    stopAutoGiftShow();
+    const owned = GIFT_ORDER.filter(id => activePaidGift.gifts.includes(id));
+    if (!owned.length) return;
+    autoShowQueue = owned;
+    autoShowIdx = 0;
+    autoShowRunning = true;
+    runNextAutoGift();
+  }
+
+  autoShowSkipBtn.addEventListener('click', () => {
+    stopAutoGiftShow();
+    clearVisualPaidEffects();
+    showWish('已略過自動連播，可點下方按鈕隨時重播每一款禮物', 2600);
+  });
 
   function paidSnowFlow() {
     if (!snowNameFx.active) return 1;
     const t = snowNameFx.t;
     const stop = smoothstep(t / 1.0);
-    const go = smoothstep((t - 7.1) / 1.4);
+    const go = smoothstep((t - 6.2) / 1.3);
     return 1 - stop * (1 - go);
   }
 
   function updatePaidEffects(dt) {
     if (snowNameFx.active) {
       snowNameFx.t += dt;
-      if (snowNameFx.t >= snowNameFx.dur - 1.2) {
-        snowNameCaption.classList.remove('show');
-      }
-      if (snowNameFx.t >= snowNameFx.dur) {
-        snowNameFx.active = false;
-      }
+      if (snowNameFx.t >= snowNameFx.dur - 1.0) snowNameCaption.classList.remove('show');
+      if (snowNameFx.t >= snowNameFx.dur) snowNameFx.active = false;
     }
+
+    if (starLineFx.active) {
+      starLineFx.t += dt;
+      const litCount = Math.min(starLineFx.stars.length, Math.floor(starLineFx.t / 0.46) + 1);
+      if (litCount > starLineFx.sounded) {
+        const penta = [587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.5, 1567.98];
+        if (audioCtx) chime(penta[(litCount - 1) % penta.length], 0.055, 1.5, 0);
+        starLineFx.sounded = litCount;
+      }
+      if (starLineFx.t >= starLineFx.dur - 1.0) snowNameCaption.classList.remove('show');
+      if (starLineFx.t >= starLineFx.dur) starLineFx.active = false;
+    }
+
+    if (roseSnowFx.active) {
+      roseSnowFx.t += dt;
+      for (let i = 0; i < roseSnowFx.flakes.length; i++) {
+        const f = roseSnowFx.flakes[i];
+        f.y += f.vy * dt;
+        f.rot += f.vrot * dt;
+        if (f.y > 1.12 && roseSnowFx.t < roseSnowFx.dur - 2.0) {
+          f.y = -0.06; f.x = Math.random();
+        }
+      }
+      if (roseSnowFx.t >= roseSnowFx.dur - 1.0) snowNameCaption.classList.remove('show');
+      if (roseSnowFx.t >= roseSnowFx.dur) roseSnowFx.active = false;
+    }
+
+    if (skyLanternFx.active) {
+      skyLanternFx.t += dt;
+      for (let i = 0; i < skyLanternFx.lanterns.length; i++) {
+        skyLanternFx.lanterns[i].y -= skyLanternFx.lanterns[i].vy * dt;
+      }
+      if (skyLanternFx.t >= skyLanternFx.dur - 1.0) snowNameCaption.classList.remove('show');
+      if (skyLanternFx.t >= skyLanternFx.dur) skyLanternFx.active = false;
+    }
+
+    if (goldFireworkFx.active) {
+      goldFireworkFx.t += dt;
+      const cues = [
+        [0.35, width * 0.30, height * 0.28],
+        [1.55, width * 0.70, height * 0.26],
+        [2.95, width * 0.50, height * 0.22]
+      ];
+      for (let i = 0; i < cues.length; i++) {
+        if (!goldFireworkFx.fired[i] && goldFireworkFx.t >= cues[i][0]) {
+          goldFireworkFx.fired[i] = true;
+          launchWillowBurst(cues[i][1], cues[i][2], i === 2 ? 78 : 56);
+        }
+      }
+      for (let i = goldFireworkFx.sparks.length - 1; i >= 0; i--) {
+        const s = goldFireworkFx.sparks[i];
+        s.life += dt;
+        if (s.life >= s.maxLife) { goldFireworkFx.sparks.splice(i, 1); continue; }
+        s.px = s.x; s.py = s.y;
+        s.vx *= Math.pow(0.28, dt);
+        s.vy = s.vy * Math.pow(0.42, dt) + 64 * dt; // slow weeping willow droop
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+      }
+      if (goldFireworkFx.t >= goldFireworkFx.dur - 1.0) snowNameCaption.classList.remove('show');
+      if (goldFireworkFx.t >= goldFireworkFx.dur) goldFireworkFx.active = false;
+    }
+
     if (signedLanternFx.active) {
       signedLanternFx.t += dt;
     }
+
     if (hbState.open && !hbState.unlocked) {
       if (hbState.holding) {
         hbState.prog = clamp(hbState.prog + dt / 2.6, 0, 1);
@@ -6300,17 +6729,16 @@
   }
 
   function drawPaidEffects(time) {
-    // 1) Snow Name Freeze Particles (crisp glittering snow crystals, never blown out)
+    // 1) Snow Name Freeze Particles
     if (snowNameFx.active) {
       const t = snowNameFx.t;
-      const gather = smoothstep((t - 0.7) / 2.3);
-      const disperse = smoothstep((t - 7.0) / 2.1);
+      const gather = smoothstep((t - 0.6) / 2.1);
+      const disperse = smoothstep((t - 6.0) / 1.9);
       const scaleW = Math.min(width * 0.46, 360);
       const cy = height * 0.37;
-      const vis = smoothstep(t / 0.8) * (1 - disperse);
+      const vis = smoothstep(t / 0.7) * (1 - disperse);
 
       ctx.save();
-      // Subtle night-velvet backdrop glow behind the snow-name so it pops cleanly over the tree
       if (vis > 0.02) {
         const bg = ctx.createRadialGradient(originX, cy, 12, originX, cy, scaleW * 0.92);
         bg.addColorStop(0, `rgba(3, 8, 18, ${0.68 * gather * vis})`);
@@ -6319,31 +6747,183 @@
         ctx.fillStyle = bg;
         ctx.beginPath(); ctx.ellipse(originX, cy, scaleW * 0.96, scaleW * 0.42, 0, 0, Math.PI * 2); ctx.fill();
       }
-
       for (let i = 0; i < snowNameFx.pts.length; i++) {
         const pt = snowNameFx.pts[i];
         const tx = originX + pt.nx * scaleW;
         const ty = cy + pt.ny * scaleW;
         let x = lerp(pt.sx * width, tx, gather);
         let y = lerp(pt.sy * height, ty, gather);
-        if (disperse > 0) {
-          x += pt.driftX * disperse;
-          y += pt.driftY * disperse * disperse;
-        }
+        if (disperse > 0) { x += pt.driftX * disperse; y += pt.driftY * disperse * disperse; }
         const tw = 0.74 + 0.26 * Math.sin(time * 3.6 + pt.ph);
         const alpha = vis * tw;
         if (alpha <= 0.01) continue;
-        // Soft delicate halo
         ctx.fillStyle = `rgba(246, 214, 140, ${alpha * 0.24})`;
         ctx.beginPath(); ctx.arc(x, y, pt.r * 2.1, 0, Math.PI * 2); ctx.fill();
-        // Crisp diamond snow crystal core
         ctx.fillStyle = `rgba(255, 252, 242, ${alpha * 0.96})`;
         ctx.beginPath(); ctx.arc(x, y, pt.r * 0.92, 0, Math.PI * 2); ctx.fill();
       }
       ctx.restore();
     }
 
-    // 2) Twin-Signed Sky Lantern (from Aurora Meteor Gift)
+    // 2) Constellation Star Line (star_line)
+    if (starLineFx.active) {
+      const t = starLineFx.t;
+      const fadeOut = 1 - smoothstep((t - (starLineFx.dur - 1.4)) / 1.4);
+      const stars = starLineFx.stars;
+      ctx.save();
+      ctx.globalAlpha = fadeOut;
+      // Draw gossamer champagne-gold constellation edges
+      ctx.strokeStyle = 'rgba(246, 214, 142, 0.72)';
+      ctx.lineWidth = 1.35;
+      for (let i = 0; i < stars.length - 1; i++) {
+        const segStart = i * 0.46 + 0.16;
+        const segProg = smoothstep((t - segStart) / 0.42);
+        if (segProg <= 0) continue;
+        const ax = stars[i].x * width, ay = stars[i].y * height;
+        const bx = stars[i + 1].x * width, by = stars[i + 1].y * height;
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(lerp(ax, bx, segProg), lerp(ay, by, segProg));
+        ctx.stroke();
+      }
+      // Draw ignited champagne stars with crisp 4-point cross glints
+      for (let i = 0; i < stars.length; i++) {
+        const appear = smoothstep((t - i * 0.46) / 0.32);
+        if (appear <= 0) continue;
+        const sx = stars[i].x * width, sy = stars[i].y * height;
+        const r = stars[i].r * (0.85 + 0.2 * Math.sin(time * 3 + stars[i].ph)) * appear;
+        const g = ctx.createRadialGradient(sx, sy, 0.5, sx, sy, r * 5.2);
+        g.addColorStop(0, 'rgba(255, 252, 240, 0.98)');
+        g.addColorStop(0.3, 'rgba(246, 212, 134, 0.58)');
+        g.addColorStop(1, 'rgba(246, 212, 134, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(sx, sy, r * 5.2, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 250, 232, 0.85)';
+        ctx.lineWidth = 1;
+        const gl = r * 3.4;
+        ctx.beginPath();
+        ctx.moveTo(sx - gl, sy); ctx.lineTo(sx + gl, sy);
+        ctx.moveTo(sx, sy - gl); ctx.lineTo(sx, sy + gl);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 3) Champagne Crystalline Snowflakes (rose_snow)
+    if (roseSnowFx.active) {
+      const t = roseSnowFx.t;
+      const env = smoothstep(t / 0.9) * (1 - smoothstep((t - (roseSnowFx.dur - 1.4)) / 1.4));
+      ctx.save();
+      for (let i = 0; i < roseSnowFx.flakes.length; i++) {
+        const f = roseSnowFx.flakes[i];
+        const x = (f.x + Math.sin(time * f.swayF + f.ph) * f.swayA) * width;
+        const y = f.y * height;
+        if (y < -20 || y > height + 20) continue;
+        const a = env * (0.58 + 0.34 * Math.sin(time * 2.4 + f.ph));
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(f.rot);
+        ctx.strokeStyle = f.gold ? `rgba(247, 214, 136, ${a})` : `rgba(255, 248, 234, ${a})`;
+        ctx.lineWidth = 1.25;
+        ctx.lineCap = 'round';
+        for (let arm = 0; arm < 3; arm++) {
+          ctx.rotate(Math.PI / 3);
+          ctx.beginPath();
+          ctx.moveTo(-f.size, 0); ctx.lineTo(f.size, 0);
+          ctx.stroke();
+        }
+        ctx.fillStyle = `rgba(255, 252, 240, ${a})`;
+        ctx.beginPath(); ctx.arc(0, 0, f.size * 0.22, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    // 4) Three-Depth Sky Lanterns (sky_lantern)
+    if (skyLanternFx.active) {
+      const t = skyLanternFx.t;
+      const env = smoothstep(t / 0.9) * (1 - smoothstep((t - (skyLanternFx.dur - 1.5)) / 1.5));
+      ctx.save();
+      for (let i = 0; i < skyLanternFx.lanterns.length; i++) {
+        const ln = skyLanternFx.lanterns[i];
+        const x = (ln.x + Math.sin(time * ln.swayF + ln.ph) * ln.swayA) * width;
+        const y = ln.y * height;
+        if (y < -120 || y > height + 100) continue;
+        const flicker = 0.88 + 0.12 * Math.sin(time * 6.2 + ln.ph);
+        const alpha = env * (0.45 + 0.55 * ln.depth);
+        // Warm glow aura
+        const aura = ctx.createRadialGradient(x, y, 2, x, y, ln.w * 1.9);
+        aura.addColorStop(0, `rgba(255, 224, 146, ${0.52 * alpha * flicker})`);
+        aura.addColorStop(0.5, `rgba(242, 166, 78, ${0.18 * alpha})`);
+        aura.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = aura;
+        ctx.beginPath(); ctx.arc(x, y, ln.w * 1.9, 0, Math.PI * 2); ctx.fill();
+
+        // Lantern paper silhouette (tapered rounded trapezoid)
+        ctx.globalAlpha = alpha;
+        const lg = ctx.createLinearGradient(x, y - ln.h * 0.5, x, y + ln.h * 0.5);
+        lg.addColorStop(0, '#f4b864');
+        lg.addColorStop(0.55, '#ffe6a8');
+        lg.addColorStop(1, '#fff9e6');
+        ctx.fillStyle = lg;
+        ctx.beginPath();
+        ctx.moveTo(x - ln.w * 0.42, y - ln.h * 0.48);
+        ctx.quadraticCurveTo(x, y - ln.h * 0.58, x + ln.w * 0.42, y - ln.h * 0.48);
+        ctx.lineTo(x + ln.w * 0.30, y + ln.h * 0.48);
+        ctx.lineTo(x - ln.w * 0.30, y + ln.h * 0.48);
+        ctx.closePath();
+        ctx.fill();
+
+        // Hero lantern carries the glowing wish caption beneath it
+        if (ln.isHero) {
+          ctx.font = '600 13px "Songti TC", "Noto Serif TC", "PingFang TC", serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#fff7e0';
+          ctx.shadowColor = 'rgba(0,0,0,0.9)';
+          ctx.shadowBlur = 8;
+          ctx.fillText(`「${skyLanternFx.wishText}」`, x, y + ln.h * 0.5 + 22);
+          ctx.shadowBlur = 0;
+        }
+      }
+      ctx.restore();
+    }
+
+    // 5) Champagne Gold Weeping-Willow Fireworks (gold_firework)
+    if (goldFireworkFx.active) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.lineCap = 'round';
+      for (let i = 0; i < goldFireworkFx.sparks.length; i++) {
+        const s = goldFireworkFx.sparks[i];
+        const k = 1 - s.life / s.maxLife;
+        if (k <= 0) continue;
+        ctx.strokeStyle = s.col;
+        ctx.globalAlpha = k * k * 0.85;
+        ctx.lineWidth = s.size * k;
+        ctx.beginPath();
+        ctx.moveTo(s.px, s.py);
+        ctx.lineTo(s.x, s.y);
+        ctx.stroke();
+        ctx.fillStyle = '#fffdf5';
+        ctx.globalAlpha = k * 0.95;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.size * 0.65 * k, 0, Math.PI * 2); ctx.fill();
+      }
+      // Subtle champagne signature lingering in upper sky after 3rd willow
+      const sigVis = smoothstep((goldFireworkFx.t - 3.6) / 1.2) * (1 - smoothstep((goldFireworkFx.t - 6.8) / 1.3));
+      if (sigVis > 0.02) {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = sigVis;
+        ctx.font = 'italic 500 22px "Cormorant Garamond", "Songti TC", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#ffefc8';
+        ctx.shadowColor = 'rgba(244, 201, 122, 0.75)';
+        ctx.shadowBlur = 14;
+        ctx.fillText(goldFireworkFx.signText, originX, height * 0.27);
+      }
+      ctx.restore();
+    }
+
+    // 6) Twin-Signed Sky Lantern (from Aurora Meteor Gift)
     if (signedLanternFx.active) {
       const rise = smoothstep(signedLanternFx.t / 3.2);
       const lx = width - moonPos.x - 16 + Math.sin(time * 0.8) * 8;
@@ -6369,8 +6949,8 @@
     }
   }
 
-  /* ---------- Gift Studio UI, Preview & Dual Checkout ---------- */
-  let selectedSku = 'bundle_all';
+  /* ---------- Gift Studio Multi-Select Cart (≤ ¥1 each, ¥2.99 Cap) ---------- */
+  let selectedGifts = GIFT_ORDER.slice(); // 預設全選 7 款（¥2.99 封頂最划算）
   let currentOrderCode = '';
 
   const giftToInput = document.getElementById('giftTo');
@@ -6378,21 +6958,62 @@
   const giftMsgInput = document.getElementById('giftMsg');
   const giftSecretInput = document.getElementById('giftSecret');
   const giftSecretField = document.getElementById('giftSecretField');
+  const cartTotalText = document.getElementById('cartTotalText');
+  const cartTipText = document.getElementById('cartTipText');
 
-  function selectSku(sku) {
-    if (!PAYMENT_CONFIG.prices[sku]) return;
-    selectedSku = sku;
-    document.querySelectorAll('.tier-card').forEach(c => c.classList.toggle('selected', c.dataset.sku === sku));
-    const needsSecret = sku === 'bundle_all' || sku === 'heartbeat_secret';
+  function refreshCartUI() {
+    const pricing = calcCartPricing(selectedGifts);
+    if (pricing.capped) selectedGifts = GIFT_ORDER.slice();
+    document.querySelectorAll('#tierList .tier-card').forEach(c => {
+      c.classList.toggle('selected', selectedGifts.includes(c.dataset.gift));
+    });
+    const needsSecret = selectedGifts.includes('heartbeat_secret');
     giftSecretField.style.display = needsSecret ? '' : 'none';
+
+    if (selectedGifts.length === 0) {
+      cartTotalText.textContent = '請至少勾選 1 款特效';
+      cartTipText.textContent = '單款 ¥0.52～¥0.99，滿 ¥2.99 封頂 7 款全帶走';
+    } else if (pricing.capped) {
+      cartTotalText.textContent = '✦ 已達 ¥2.99 封頂！7 款全解鎖';
+      cartTipText.textContent = '原價 ¥5.22 · 對方一打開即自動依序連播';
+    } else {
+      cartTotalText.textContent = `已選 ${selectedGifts.length} 款 · 合計 ${formatFen(pricing.finalFen)}`;
+      cartTipText.textContent = `再加 ${formatFen(pricing.toCapFen)} 就封頂，7 款特效全部帶走 ✦`;
+    }
   }
 
-  document.querySelectorAll('.tier-card').forEach(c => c.addEventListener('click', () => selectSku(c.dataset.sku)));
-  document.querySelectorAll('.who-chip').forEach(chip => {
+  document.querySelectorAll('#tierList .tier-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const gid = card.dataset.gift;
+      if (selectedGifts.includes(gid)) {
+        if (selectedGifts.length <= 1) {
+          showWish('至少保留 1 款特效喔！', 1800);
+          return;
+        }
+        selectedGifts = selectedGifts.filter(x => x !== gid);
+      } else {
+        selectedGifts.push(gid);
+      }
+      refreshCartUI();
+    });
+  });
+
+  document.getElementById('cartSelectAllBtn').addEventListener('click', () => {
+    selectedGifts = GIFT_ORDER.slice();
+    refreshCartUI();
+  });
+
+  document.querySelectorAll('#whoChips .who-chip').forEach(chip => {
     chip.addEventListener('click', () => {
-      document.querySelectorAll('.who-chip').forEach(x => x.classList.toggle('active', x === chip));
-      const map = { bundle: 'bundle_all', crush: 'heartbeat_secret', lover: 'aurora_meteor', friend: 'snow_name' };
-      selectSku(map[chip.dataset.who] || 'bundle_all');
+      document.querySelectorAll('#whoChips .who-chip').forEach(x => x.classList.toggle('active', x === chip));
+      const presets = {
+        all7:   GIFT_ORDER.slice(),
+        crush:  ['snow_name', 'heartbeat_secret'],
+        lover:  ['star_line', 'aurora_meteor', 'gold_firework'],
+        friend: ['snow_name', 'sky_lantern']
+      };
+      selectedGifts = (presets[chip.dataset.who] || GIFT_ORDER).slice();
+      refreshCartUI();
     });
   });
 
@@ -6403,6 +7024,7 @@
     document.querySelectorAll('[data-share-tab]').forEach(x => x.classList.toggle('active', x.dataset.shareTab === 'paidGiftTab'));
     document.getElementById('freeShareTab').classList.remove('active');
     document.getElementById('paidGiftTab').classList.add('active');
+    refreshCartUI();
     openModal('cardModal');
   }
 
@@ -6413,24 +7035,26 @@
     const from = giftFromInput.value.trim().slice(0, 16) || '我';
     const msg = giftMsgInput.value.trim().slice(0, 80) || '願這盞冬夜裡的微光，陪你暖暖走過這一年';
     const sec = giftSecretInput.value.trim().slice(0, 48) || '其實今年最幸運的事，就是遇見你';
-    const spec = PAYMENT_CONFIG.prices[selectedSku];
+    const pricing = calcCartPricing(selectedGifts.length ? selectedGifts : ['snow_name']);
     return {
       v: 1,
-      sku: selectedSku,
       to,
       from,
       msg,
-      gifts: spec.gifts.slice(),
-      sec: spec.gifts.includes('heartbeat_secret') ? sec : '',
+      gifts: pricing.finalGifts,
+      fen: pricing.finalFen,
+      capped: pricing.capped,
+      sec: pricing.finalGifts.includes('heartbeat_secret') ? sec : '',
       th: currentTheme,
       w: userWishStars.map(serializeWishToken).slice(0, 8)
     };
   }
 
-  // Free live preview right inside the 3D tree (works even during Lock Screen!)
+  // Free live auto-play preview right inside the 3D tree
   document.getElementById('giftPreviewBtn').addEventListener('click', () => {
     const draft = collectDraftOrder();
     activePaidGift.previewing = true;
+    activePaidGift.autoPlayed = true;
     activePaidGift.gifts = draft.gifts;
     activePaidGift.to = draft.to;
     activePaidGift.from = draft.from;
@@ -6443,7 +7067,6 @@
     toBadgeEl.hidden = false;
 
     closeModal('cardModal');
-    // Temporarily lift lock/intro overlay for sender preview
     lockOverlay.classList.add('hidden');
     document.body.classList.remove('is-locked');
     if (introActive) finishIntroToTree();
@@ -6451,20 +7074,20 @@
 
     previewBanner.hidden = false;
     renderGiftTray();
-    setTimeout(() => triggerPaidGiftEffect(draft.gifts[0]), 650);
-    showWish('✦ 預覽模式：點下方金色禮物按鈕可試看每一款特效！', 4000);
+    setTimeout(() => startAutoGiftShow(), 700);
   });
 
   document.getElementById('previewCheckoutBtn').addEventListener('click', () => {
+    stopAutoGiftShow();
+    clearVisualPaidEffects();
     openCheckoutModal();
   });
 
   document.getElementById('previewExitBtn').addEventListener('click', () => {
+    stopAutoGiftShow();
+    clearVisualPaidEffects();
     activePaidGift.previewing = false;
     previewBanner.hidden = true;
-    closeHeartbeatSecret();
-    snowNameFx.active = false;
-    snowNameCaption.classList.remove('show');
     renderGiftTray();
     if (!hasPreviewBypass() && !isChristmasDayNow()) {
       initLockGate();
@@ -6480,25 +7103,27 @@
 
   function openCheckoutModal() {
     const draft = collectDraftOrder();
-    const spec = PAYMENT_CONFIG.prices[draft.sku];
     if (!currentOrderCode) currentOrderCode = genOrderCode();
     document.getElementById('checkoutOrderCode').textContent = currentOrderCode;
+    const summaryLabel = draft.capped
+      ? `7 款特效全包封頂（${formatFen(draft.fen)}）`
+      : `${draft.gifts.length} 款特效（${formatFen(draft.fen)}）`;
     document.getElementById('checkoutSummaryText').textContent =
-      `方案：${spec.label}（${spec.cny} / ${spec.usd}）· 送給 ${draft.to}（署名 ${draft.from}）`;
+      `方案：${summaryLabel} · 送給 ${draft.to}（署名 ${draft.from}）`;
     document.getElementById('stripeLinkOut').classList.remove('show');
 
     const stripeBtn = document.getElementById('stripePayBtn');
     const stripeNote = document.getElementById('stripeStatusNote');
     if (!PAYMENT_CONFIG.workerBaseUrl) {
-      stripeBtn.textContent = 'Stripe 自動結帳準備中（先用左邊掃碼）';
+      stripeBtn.textContent = `Stripe 國際全包（${PAYMENT_CONFIG.stripeBundleUsd}，開通中）`;
       stripeBtn.disabled = true;
       stripeBtn.style.opacity = '0.55';
-      stripeNote.textContent = '線上自動結帳開通中；現在可以直接切回左邊「掃碼付款」，掃碼後馬上為你簽發正版專屬連結！';
+      stripeNote.textContent = '提醒：¥1 以下小額因 Stripe 最低門檻限制，請直接用左邊「個人收款碼（零手續費）」；Stripe 之後提供海外／國際 7 款全包（US$1.99）自動結帳。';
     } else {
-      stripeBtn.textContent = `前往 Stripe 付款（${spec.cny}）`;
+      stripeBtn.textContent = `前往 Stripe 付款（國際 7 款全包 ${PAYMENT_CONFIG.stripeBundleUsd}）`;
       stripeBtn.disabled = false;
       stripeBtn.style.opacity = '1';
-      stripeNote.textContent = '支援支付寶（Alipay）、Apple Pay 與國際信用卡，付款完成自動跳回並領取專屬防偽連結。若微信內無法跳轉支付寶，請點右上角「用瀏覽器開啟」。';
+      stripeNote.textContent = 'Stripe 國際自動結帳提供「7 款全包特惠（US$1.99）」，支援支付寶、Apple Pay 與信用卡，付款後自動簽發專屬防偽連結。若只要單買 ¥0.52～¥0.99 單款，建議切回左邊掃碼零手續費。';
     }
 
     closeModal('cardModal');
@@ -6511,11 +7136,12 @@
     const draft = collectDraftOrder();
     draft.oid = currentOrderCode;
     const encoded = bytesToB64u(new TextEncoder().encode(JSON.stringify(draft)));
-    const spec = PAYMENT_CONFIG.prices[draft.sku];
-    const text = `【聖誕樹禮物訂單 ${currentOrderCode}】\n方案：${spec.label}（${spec.cny}）\n給：${draft.to}｜署名：${draft.from}\nXMAS_ORDER:${encoded}`;
+    const priceStr = formatFen(draft.fen);
+    const names = draft.gifts.map(g => GIFT_CATALOG[g].btn).join('、');
+    const text = `【聖誕樹禮物訂單 ${currentOrderCode}】\n金額：${priceStr}（${draft.gifts.length} 款：${names}）\n給：${draft.to}｜署名：${draft.from}\nXMAS_ORDER:${encoded}`;
     try {
       await navigator.clipboard.writeText(text);
-      showWish(`✦ 訂單 ${currentOrderCode} 已複製！私訊發給作者核對收款即可領取專屬連結`, 4600);
+      showWish(`✦ 訂單 ${currentOrderCode}（${priceStr}）已複製！私訊傳給作者核對收款即可領取連結`, 4600);
     } catch (_) {
       prompt('請全選複製以下訂單資料傳給作者：', text);
     }
@@ -6525,6 +7151,7 @@
     if (!PAYMENT_CONFIG.workerBaseUrl) return;
     const draft = collectDraftOrder();
     draft.oid = currentOrderCode;
+    draft.gifts = GIFT_ORDER.slice(); // Stripe 國際全包固定解鎖全部 7 款
     const btn = document.getElementById('stripePayBtn');
     btn.disabled = true;
     btn.textContent = '正在建立付款頁…';
@@ -6540,7 +7167,7 @@
     } catch (err) {
       showWish('無法連線至自動結帳，請先改用左邊掃碼付款：' + err.message, 4400);
       btn.disabled = false;
-      btn.textContent = '前往 Stripe 付款';
+      btn.textContent = `前往 Stripe 付款（${PAYMENT_CONFIG.stripeBundleUsd}）`;
     }
   });
 
@@ -6610,13 +7237,13 @@
     }
     activePaidGift.verified = true;
     activePaidGift.previewing = false;
-    activePaidGift.gifts = verified.gifts;
+    activePaidGift.autoPlayed = false;
+    activePaidGift.gifts = GIFT_ORDER.filter(id => verified.gifts.includes(id));
     activePaidGift.to = verified.to || '';
     activePaidGift.from = verified.from || '';
     activePaidGift.secret = verified.sec || '';
     activePaidGift.oid = verified.oid || '';
 
-    // Apply verified payload directly into greeting, theme, and wish stars
     greetingState.to = verified.to || '';
     greetingState.from = verified.from || '';
     greetingState.msg = verified.msg || '';
@@ -6641,6 +7268,11 @@
     }
     renderGiftTray();
     if (christmasLocked) updateLockCountdown();
+    // 若頁面已經在 3D 樹狀態下切換帶簽章網址，立即自動連播！
+    if (!introActive && !christmasLocked && activePaidGift.gifts.length && !activePaidGift.autoPlayed) {
+      activePaidGift.autoPlayed = true;
+      setTimeout(() => startAutoGiftShow(), 600);
+    }
   }
 
   /* =========================================================================
