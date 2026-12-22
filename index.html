@@ -424,6 +424,337 @@
       color: var(--amber);
     }
 
+    .lock-studio-link {
+      margin-top: 10px;
+      border: none;
+      background: transparent;
+      color: rgba(244, 201, 122, 0.88);
+      font-family: inherit;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      padding: 6px 12px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(244, 201, 122, 0.36);
+      transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+
+    .lock-studio-link:hover {
+      color: #fff6df;
+      text-decoration-color: rgba(244, 201, 122, 0.85);
+    }
+
+    /* Paid Gift Tray floating delicately above dock when unlocked or previewing */
+    .gift-tray {
+      position: fixed;
+      bottom: max(92px, calc(env(safe-area-inset-bottom) + 84px));
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      z-index: 9;
+      max-width: calc(100vw - 24px);
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 4px;
+      transition: opacity 0.5s ease;
+    }
+    .gift-tray::-webkit-scrollbar { display: none; }
+    .gift-tray[hidden] { display: none; }
+    body.in-intro .gift-tray,
+    body.director-mode .gift-tray,
+    body.clean-mode .gift-tray {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .gift-trigger {
+      flex: 0 0 auto;
+      border: 1px solid rgba(244, 201, 122, 0.52);
+      background: linear-gradient(135deg, rgba(24, 16, 26, 0.78), rgba(14, 26, 38, 0.82));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #ffefc8;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), 0 0 18px rgba(244, 201, 122, 0.16);
+      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .gift-trigger:hover {
+      transform: translateY(-1px);
+      border-color: rgba(244, 201, 122, 0.92);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5), 0 0 26px rgba(244, 201, 122, 0.34);
+    }
+
+    /* Preview Mode Banner */
+    .preview-banner {
+      position: fixed;
+      top: max(62px, calc(env(safe-area-inset-top) + 52px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 26;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 201, 122, 0.58);
+      background: rgba(11, 22, 34, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
+      font-size: 12.5px;
+      color: #fff6e0;
+      white-space: nowrap;
+    }
+    .preview-banner[hidden] { display: none; }
+    .preview-banner button {
+      border: none;
+      border-radius: 999px;
+      padding: 5px 12px;
+      background: linear-gradient(135deg, #f6d791, #d89b44);
+      color: #1c1306;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Snow Name Poetic Caption */
+    .snow-name-caption {
+      position: fixed;
+      left: 20px;
+      right: 20px;
+      bottom: max(154px, calc(env(safe-area-inset-bottom) + 146px));
+      text-align: center;
+      font-family: "Songti TC", "Noto Serif TC", "PMingLiU", serif;
+      font-size: clamp(15px, 3.6vw, 19px);
+      letter-spacing: 0.22em;
+      color: #fff7e2;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9), 0 0 22px rgba(244, 201, 122, 0.35);
+      z-index: 16;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+    .snow-name-caption.show { opacity: 1; }
+
+    /* Gift #2: Heartbeat Secret Interactive Stage */
+    .heartbeat-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 32;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 22px;
+      background: radial-gradient(circle at 50% 48%, rgba(28, 10, 18, 0.62) 0%, rgba(3, 7, 14, 0.88) 72%);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.8s ease, visibility 0s linear 0.8s;
+    }
+    .heartbeat-stage.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.8s ease, visibility 0s linear 0s;
+    }
+
+    .hb-lamp-wrap {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+      margin-bottom: 24px;
+    }
+
+    .hb-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 138, 148, 0.28);
+      box-shadow: 0 0 36px rgba(235, 92, 112, 0.28);
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hb-core {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 36%, #fff6e6, #ff8b94 46%, #a8233a 100%);
+      box-shadow: 0 0 32px rgba(255, 130, 142, 0.72), 0 0 70px rgba(235, 90, 108, 0.42);
+      transition: transform 0.14s ease;
+    }
+
+    .hb-svg {
+      position: absolute;
+      inset: -4px;
+      width: 156px;
+      height: 156px;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .hb-prompt {
+      font-family: "Songti TC", "Noto Serif TC", "PMingLiU", serif;
+      font-size: 15px;
+      letter-spacing: 0.2em;
+      color: rgba(255, 240, 224, 0.76);
+      margin-bottom: 18px;
+      text-align: center;
+      min-height: 24px;
+    }
+
+    .hb-secret {
+      max-width: min(440px, 90vw);
+      min-height: 72px;
+      text-align: center;
+      font-family: "Songti TC", "Noto Serif TC", "PMingLiU", serif;
+      font-size: clamp(19px, 4.8vw, 25px);
+      line-height: 1.7;
+      letter-spacing: 0.14em;
+      color: #fff6e4;
+      text-shadow: 0 0 28px rgba(255, 152, 158, 0.52), 0 2px 16px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      filter: blur(8px);
+      transition: opacity 0.25s ease, filter 0.25s ease;
+    }
+
+    .hb-actions {
+      margin-top: 26px;
+      display: flex;
+      gap: 12px;
+    }
+
+    /* Gift Studio & Checkout Styles */
+    .who-chips {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .who-chip {
+      border: 1px solid rgba(255, 245, 224, 0.18);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .who-chip.active {
+      border-color: var(--accent);
+      background: rgba(243, 208, 133, 0.18);
+      color: var(--accent);
+    }
+
+    .tier-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .tier-card {
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 245, 224, 0.16);
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .tier-card.selected {
+      border-color: var(--accent);
+      background: rgba(243, 208, 133, 0.12);
+    }
+    .tier-card strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ivory);
+      margin-bottom: 2px;
+    }
+    .tier-card small {
+      display: block;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .tier-price {
+      flex: 0 0 auto;
+      text-align: right;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .tier-price span {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .qr-box {
+      text-align: center;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(243, 208, 133, 0.28);
+      background: rgba(4, 11, 18, 0.72);
+      margin-bottom: 12px;
+    }
+    .qr-box img {
+      width: min(210px, 65vw);
+      max-height: 240px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 6px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .qr-placeholder {
+      padding: 20px 14px;
+      border-radius: 12px;
+      border: 1px dashed rgba(243, 208, 133, 0.42);
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .order-code-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(243, 208, 133, 0.18);
+      border: 1px solid rgba(243, 208, 133, 0.46);
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
     body.is-locked .intro-whisper,
     body.is-locked .intro-skip,
     body.is-locked .intro-actions,
@@ -1254,10 +1585,41 @@
         <div class="lock-unit"><span class="lock-num" id="lockSecs">00</span><span class="lock-label">秒</span></div>
       </div>
       <button class="lock-btn" id="lockSaveBtn">先收藏連結 · 聖誕夜見 ✦</button>
+      <div><button class="lock-studio-link" id="lockStudioBtn">✦ 想提前為某人訂製並封存聖誕樹？</button></div>
       <div class="lock-notice" id="lockNotice" role="status" aria-live="polite"></div>
       <p class="lock-footnote" id="lockFootnote">將於 12 月 25 日 00:00 準時解鎖，僅限聖誕節當天開啟</p>
     </div>
   </div>
+
+  <!-- Paid Gift Preview Banner -->
+  <div class="preview-banner" id="previewBanner" hidden>
+    <span>✦ 特效預覽中</span>
+    <button id="previewCheckoutBtn">滿意，去封存連結</button>
+    <button id="previewExitBtn" style="background:rgba(255,255,255,0.14);color:#fff8ea">退出預覽</button>
+  </div>
+
+  <!-- Gift #1 Poetic Caption -->
+  <div class="snow-name-caption" id="snowNameCaption"></div>
+
+  <!-- Gift #2 Interactive Heartbeat Secret Stage -->
+  <div class="heartbeat-stage" id="heartbeatStage" aria-hidden="true">
+    <div class="hb-lamp-wrap" id="hbLampBtn" role="button" tabindex="0" aria-label="按住這盞心燈聽見沒說出口的話">
+      <svg class="hb-svg" viewBox="0 0 156 156">
+        <circle cx="78" cy="78" r="72" fill="none" stroke="rgba(255,150,158,0.16)" stroke-width="3"></circle>
+        <circle id="hbProgArc" cx="78" cy="78" r="72" fill="none" stroke="#ff9aa2" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="452.4" stroke-dashoffset="452.4"></circle>
+      </svg>
+      <div class="hb-ring" id="hbRing"></div>
+      <div class="hb-core" id="hbCore"></div>
+    </div>
+    <div class="hb-prompt" id="hbPrompt">按住樹心這盞燈，別太早鬆手</div>
+    <div class="hb-secret" id="hbSecret"></div>
+    <div class="hb-actions">
+      <button class="btn" id="hbCloseBtn">回到聖誕樹</button>
+    </div>
+  </div>
+
+  <!-- Paid Gifts Trigger Tray (shown only when link has verified gifts or previewing) -->
+  <div class="gift-tray" id="giftTray" hidden aria-label="專屬禮物特效列"></div>
 
   <!-- ACT 2: Full 3D Interactive Starlight Christmas Tree with 8 Easter Eggs -->
   <canvas id="scene" aria-label="互動式 3D 星光聖誕樹"></canvas>
@@ -1380,31 +1742,166 @@
     </div>
   </div>
 
-  <!-- Modal 2: Write Blessing & Share Romantic Link to Friends -->
+  <!-- Modal 2: Share Free Link OR Customize Paid Gift Effects -->
   <div class="modal-backdrop" id="cardModal" aria-hidden="true">
     <div class="modal" role="dialog" aria-labelledby="cardModalTitle">
-      <h2 id="cardModalTitle">寫下祝福，把這棵樹送給朋友</h2>
-      <p>對方點開連結後，會先擦開冬夜窗霜、欣賞流金手寫「聖誕快樂」與你寫的專屬祝福，再走進這棵藏有 8 個彩蛋的 3D 聖誕樹，也能繼續掛祝福再傳給下一個人。</p>
-      <div class="field-row">
-        <div class="field">
-          <label for="inputTo">給誰（選填）</label>
-          <input id="inputTo" type="text" maxlength="24" placeholder="例如：親愛的你、小美">
+      <h2 id="cardModalTitle">把這棵冬夜聖誕樹送給朋友</h2>
+      <div class="tabs" data-tab-group="share">
+        <button class="tab-btn active" data-share-tab="freeShareTab">✉ 免費祝福連結</button>
+        <button class="tab-btn" data-share-tab="paidGiftTab">✦ 加購專屬特效禮物</button>
+      </div>
+
+      <!-- Free Share Tab (100% Free, Zero Watermark) -->
+      <div class="tab-panel active" id="freeShareTab">
+        <p>免費版完整保留霜窗流金「聖誕快樂」、3D 聖誕樹、8 個彩蛋與枝頭祝福星，不加浮水印，複製連結直接發給對方！</p>
+        <div class="field-row">
+          <div class="field">
+            <label for="inputTo">給誰（選填）</label>
+            <input id="inputTo" type="text" maxlength="24" placeholder="例如：親愛的你、小美">
+          </div>
+          <div class="field">
+            <label for="inputFrom">署名（選填）</label>
+            <input id="inputFrom" type="text" maxlength="24" placeholder="例如：你的名字">
+          </div>
         </div>
         <div class="field">
-          <label for="inputFrom">署名（選填）</label>
-          <input id="inputFrom" type="text" maxlength="24" placeholder="例如：你的名字">
+          <label for="inputMsg">寫給對方的祝福（最多 90 字）</label>
+          <textarea id="inputMsg" maxlength="90" placeholder="聖誕快樂！願這棵冬夜星光聖誕樹，陪你暖暖走過這一年。"></textarea>
+        </div>
+        <div class="bundle-summary" id="bundleSummary"></div>
+        <div class="link-out" id="linkOut"></div>
+        <div class="modal-actions">
+          <button class="btn" id="previewOpeningBtn">預覽對方開場</button>
+          <button class="btn" data-close="cardModal">關閉</button>
+          <button class="btn btn-primary" id="cardApplyBtn">複製免費連結</button>
         </div>
       </div>
-      <div class="field">
-        <label for="inputMsg">寫給對方的祝福（最多 90 字）</label>
-        <textarea id="inputMsg" maxlength="90" placeholder="聖誕快樂！願這棵冬夜星光聖誕樹，陪你暖暖走過這一年。"></textarea>
+
+      <!-- Paid Gift Studio Tab (Gemini x Claude Curated Romantic Effects) -->
+      <div class="tab-panel" id="paidGiftTab">
+        <p>加購電影級專屬特效並<strong>提前封存</strong>（12/25 00:00 自動為對方解鎖），可先免費完整預覽，滿意再付款！</p>
+
+        <div class="who-chips" id="whoChips">
+          <button class="who-chip active" data-who="bundle">✦ 全部都要（最划算）</button>
+          <button class="who-chip" data-who="crush">♥ 送暗戀對象</button>
+          <button class="who-chip" data-who="lover">✦ 送情侶伴侶</button>
+          <button class="who-chip" data-who="friend">❄ 送好友閨蜜</button>
+        </div>
+
+        <div class="tier-list" id="tierList">
+          <div class="tier-card selected" data-sku="bundle_all">
+            <div>
+              <strong>整夜全包禮盒（3 款全解鎖・推薦）</strong>
+              <small>雪停名字漫天 ＋ 心跳暗語長按顯影 ＋ 極光雙子流星雨署名星燈</small>
+            </div>
+            <div class="tier-price">¥19.9<span>US$3.99</span></div>
+          </div>
+          <div class="tier-card" data-sku="snow_name">
+            <div>
+              <strong>❄ 雪停的三秒・名字漫天</strong>
+              <small>漫天大雪定格半空，雪花聚攏在夜空拼出對方的專屬名字</small>
+            </div>
+            <div class="tier-price">¥9.9<span>US$1.99</span></div>
+          </div>
+          <div class="tier-card" data-sku="heartbeat_secret">
+            <div>
+              <strong>♥ 沒說出口的那句・心跳暗語</strong>
+              <small>樹燈熄滅只留一盞心燈，對方長按聽見心跳聲，秘密話才逐字顯影</small>
+            </div>
+            <div class="tier-price">¥9.9<span>US$1.99</span></div>
+          </div>
+          <div class="tier-card" data-sku="aurora_meteor">
+            <div>
+              <strong>✦ 極光雙子流星雨・署名星燈</strong>
+              <small>喚醒極光幻紫夜空＋26 道雙子流星雨＋雙人署名星燈長駐夜空</small>
+            </div>
+            <div class="tier-price">¥9.9<span>US$1.99</span></div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="giftTo">收件人名字（必填，用於特效呈現）</label>
+            <input id="giftTo" type="text" maxlength="16" placeholder="例如：小美">
+          </div>
+          <div class="field">
+            <label for="giftFrom">你的署名（必填）</label>
+            <input id="giftFrom" type="text" maxlength="16" placeholder="例如：阿明">
+          </div>
+        </div>
+        <div class="field">
+          <label for="giftMsg">開場祝福語（最多 80 字）</label>
+          <input id="giftMsg" type="text" maxlength="80" placeholder="願每個冬夜，都有星光陪著你">
+        </div>
+        <div class="field" id="giftSecretField">
+          <label for="giftSecret">沒說出口的那句話（長按樹心才顯影，最多 48 字）</label>
+          <input id="giftSecret" type="text" maxlength="48" placeholder="例如：其實今年最幸運的事，就是遇見你">
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn" id="giftPreviewBtn">免費預覽特效</button>
+          <button class="btn" data-close="cardModal">關閉</button>
+          <button class="btn btn-primary" id="giftCheckoutOpenBtn">去結帳封存連結</button>
+        </div>
       </div>
-      <div class="bundle-summary" id="bundleSummary"></div>
-      <div class="link-out" id="linkOut"></div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Dual Checkout (Personal QR Code + Stripe Automatic Checkout) -->
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="checkoutTitle">
+      <h2 id="checkoutTitle">結帳並封存專屬禮物連結</h2>
+      <p id="checkoutSummaryText"></p>
+
+      <div class="tabs" data-tab-group="pay">
+        <button class="tab-btn active" data-pay-tab="payQrTab">掃碼付款（微信／支付寶）</button>
+        <button class="tab-btn" data-pay-tab="payStripeTab">線上自動結帳（Stripe）</button>
+      </div>
+
+      <div class="tab-panel active" id="payQrTab">
+        <div class="qr-box">
+          <img id="personalQrImg" src="./pay-qr.jpg" alt="個人收款碼" onerror="this.style.display='none';document.getElementById('qrMissingNote').style.display='block';">
+          <div class="qr-placeholder" id="qrMissingNote" style="display:none">
+            尚未放入收款碼圖片（請將個人收款碼存為專案根目錄 <code>pay-qr.jpg</code> 後重新部署即可直接顯示）。
+          </div>
+          <div style="margin-bottom:6px;font-size:13px;color:var(--muted)">付款備註請填寫訂單碼：</div>
+          <div class="order-code-pill" id="checkoutOrderCode">XMAS-0000</div>
+        </div>
+        <p style="font-size:12.5px;margin-bottom:10px">
+          1. 掃描上方收款碼支付對應金額，並備註訂單碼。<br>
+          2. 點下方「複製訂單資料」私訊發給作者，核對後立即回傳<strong>防偽簽章專屬連結</strong>（支援 12/25 00:00 自動解鎖）。
+        </p>
+        <div class="modal-actions">
+          <button class="btn" data-close="checkoutModal">返回修改</button>
+          <button class="btn btn-primary" id="copyOrderInfoBtn">複製訂單資料傳給作者</button>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="payStripeTab">
+        <p id="stripeStatusNote">支援支付寶（Alipay）、Apple Pay 與國際信用卡，付款後自動簽發專屬防偽連結，無需人工等待。若在微信內無法跳轉支付寶，請點右上角「用瀏覽器開啟」。</p>
+        <div class="field" style="margin-top:10px">
+          <label for="lookupCodeInput">已付款但跳轉中斷？輸入取件碼找回連結</label>
+          <input id="lookupCodeInput" type="text" maxlength="20" placeholder="例如：XMAS-8492">
+        </div>
+        <div class="link-out" id="stripeLinkOut"></div>
+        <div class="modal-actions">
+          <button class="btn" id="stripeLookupBtn">找回連結</button>
+          <button class="btn" data-close="checkoutModal">關閉</button>
+          <button class="btn btn-primary" id="stripePayBtn">前往 Stripe 付款</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: Signed Gift Link Delivered -->
+  <div class="modal-backdrop" id="deliveredModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="deliveredTitle">
+      <h2 id="deliveredTitle">✦ 專屬聖誕禮物已封存完成！</h2>
+      <p>這條連結已通過數位簽章保護，對方點開會先看到專屬倒計時封存畫面，並在 12 月 25 日 00:00 準時解鎖全部限定特效。</p>
+      <div class="link-out show" id="deliveredLinkBox"></div>
       <div class="modal-actions">
-        <button class="btn" id="previewOpeningBtn">預覽對方開場</button>
-        <button class="btn" data-close="cardModal">關閉</button>
-        <button class="btn btn-primary" id="cardApplyBtn">複製連結送給對方</button>
+        <button class="btn" data-close="deliveredModal">稍後再發</button>
+        <button class="btn btn-primary" id="deliveredCopyBtn">複製專屬連結送給對方</button>
       </div>
     </div>
   </div>
@@ -4506,7 +5003,8 @@
     }
 
     updateReunion(dt);
-    const snowFlow = reunionSnowFlow();
+    updatePaidEffects(dt);
+    const snowFlow = reunionSnowFlow() * paidSnowFlow();
     snowClock += dt * snowFlow;
     const snowBoost = (1 + snowSwirl * 2.1) * snowFlow;
     for (let i = 0; i < snow.length; i++) {
@@ -4718,6 +5216,7 @@
 
     drawReunion();
     drawSnowflakes(snowClock);
+    drawPaidEffects(elapsed);
     drawConfetti(dt);
     drawLongPressRing();
 
@@ -4937,10 +5436,33 @@
   document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => closeModal(btn.dataset.close)));
   document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', (e) => { if (e.target === bd) closeModal(bd.id); }));
 
-  document.querySelectorAll('.tab-btn').forEach((tb) => {
+  document.querySelectorAll('.tab-btn[data-tab]').forEach((tb) => {
     tb.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(x => x.classList.toggle('active', x === tb));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tb.dataset.tab));
+      document.querySelectorAll('.tab-btn[data-tab]').forEach(x => x.classList.toggle('active', x === tb));
+      ['wishTab', 'photoTab'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', id === tb.dataset.tab);
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-share-tab]').forEach((tb) => {
+    tb.addEventListener('click', () => {
+      document.querySelectorAll('[data-share-tab]').forEach(x => x.classList.toggle('active', x === tb));
+      ['freeShareTab', 'paidGiftTab'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', id === tb.dataset.shareTab);
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-pay-tab]').forEach((tb) => {
+    tb.addEventListener('click', () => {
+      document.querySelectorAll('[data-pay-tab]').forEach(x => x.classList.toggle('active', x === tb));
+      ['payQrTab', 'payStripeTab'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', id === tb.dataset.payTab);
+      });
     });
   });
 
@@ -5385,10 +5907,15 @@
     lockSecs.textContent = String(s).padStart(2, '0');
 
     const { to, from } = greetingState;
+    const paidCount = activePaidGift.verified ? activePaidGift.gifts.length : 0;
     if (now.getMonth() === 11 && now.getDate() > 25) {
       lockTitle.textContent = '今年的聖誕樹已暫時沉睡';
       lockDesc.textContent = '這份冬夜星光只在每年聖誕節點亮，明年 12 月 25 日再回來擦開窗霜吧。';
       lockFootnote.textContent = `將於 ${target.getFullYear()} 年 12 月 25 日 00:00 再度開啟`;
+    } else if (paidCount > 0 && from && to) {
+      lockTitle.textContent = `${from} 已為 ${to} 封存一份聖誕禮物`;
+      lockDesc.textContent = `內含 ${paidCount} 項限定冬夜浪漫特效與專屬祝福，將於聖誕節當天自動為你解鎖。`;
+      lockFootnote.textContent = '將於 12 月 25 日 00:00 準時解鎖，僅限聖誕節當天開啟';
     } else if (from && to) {
       lockTitle.textContent = `${from} 給 ${to} 的聖誕樹正在倒數`;
       lockDesc.textContent = '裡頭藏著一場流金開場、專屬祝福與 8 個冬夜彩蛋，聖誕節當天才能打開。';
@@ -5445,6 +5972,678 @@
   }
 
   /* =========================================================================
+     PAID GIFTS: ECDSA P-256 VERIFICATION, 3 BESPOKE EFFECTS & DUAL CHECKOUT
+     ========================================================================= */
+  const PAYMENT_CONFIG = {
+    // 填上你的 Cloudflare Worker 網域（例如 "https://pay.yourdomain.com"）即啟用 Stripe 自動結帳
+    workerBaseUrl: '',
+    prices: {
+      bundle_all:       { cny: '¥19.9', usd: 'US$3.99', label: '整夜全包禮盒（3 款特效）', gifts: ['snow_name', 'heartbeat_secret', 'aurora_meteor'] },
+      snow_name:        { cny: '¥9.9',  usd: 'US$1.99', label: '雪停的三秒・名字漫天', gifts: ['snow_name'] },
+      heartbeat_secret: { cny: '¥9.9',  usd: 'US$1.99', label: '沒說出口的那句・心跳暗語', gifts: ['heartbeat_secret'] },
+      aurora_meteor:    { cny: '¥9.9',  usd: 'US$1.99', label: '極光雙子流星雨・署名星燈', gifts: ['aurora_meteor'] }
+    },
+    // ECDSA P-256 公鑰（僅供瀏覽器本機驗章，公開安全；私鑰存於 ~/.config/christmas-tree/ecdsa-private.jwk）
+    publicJwk: {
+      kty: 'EC',
+      crv: 'P-256',
+      x: 'ci8mpEFEnlu-38aGlHRJW50F606F_DrZfm_wNSdz7qw',
+      y: 'F5Van0EwzOrGsF6VJWJINmJDRKgSqpnUk-R0UX7oQvQ'
+    }
+  };
+
+  const GIFT_META = {
+    snow_name:        { btn: '❄ 雪停的名字' },
+    heartbeat_secret: { btn: '♥ 心跳暗語' },
+    aurora_meteor:    { btn: '✦ 極光流星雨' }
+  };
+
+  const activePaidGift = {
+    verified: false,
+    previewing: false,
+    gifts: [],
+    secret: '',
+    to: '',
+    from: '',
+    oid: ''
+  };
+
+  function b64uToBytes(str) {
+    const std = str.replace(/-/g, '+').replace(/_/g, '/');
+    const pad = std + '==='.slice((std.length + 3) % 4);
+    const bin = atob(pad);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+
+  function bytesToB64u(bytes) {
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  async function verifySignedGiftToken(token) {
+    if (!token || !token.includes('.') || !window.crypto || !crypto.subtle) return null;
+    try {
+      const [payloadB64, sigB64] = token.split('.');
+      if (!payloadB64 || !sigB64) return null;
+      const payloadBytes = b64uToBytes(payloadB64);
+      const sigBytes = b64uToBytes(sigB64);
+      if (sigBytes.length !== 64) return null;
+      const pubKey = await crypto.subtle.importKey(
+        'jwk',
+        PAYMENT_CONFIG.publicJwk,
+        { name: 'ECDSA', namedCurve: 'P-256' },
+        false,
+        ['verify']
+      );
+      const ok = await crypto.subtle.verify(
+        { name: 'ECDSA', hash: 'SHA-256' },
+        pubKey,
+        sigBytes,
+        payloadBytes
+      );
+      if (!ok) return null;
+      const jsonStr = new TextDecoder().decode(payloadBytes);
+      const data = JSON.parse(jsonStr);
+      if (!data || !Array.isArray(data.gifts) || !data.gifts.length) return null;
+      return data;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  const giftTray = document.getElementById('giftTray');
+  const previewBanner = document.getElementById('previewBanner');
+  const snowNameCaption = document.getElementById('snowNameCaption');
+
+  function renderGiftTray() {
+    giftTray.innerHTML = '';
+    const list = (activePaidGift.verified || activePaidGift.previewing) ? activePaidGift.gifts : [];
+    if (!list.length) {
+      giftTray.hidden = true;
+      return;
+    }
+    list.forEach((gid) => {
+      const meta = GIFT_META[gid];
+      if (!meta) return;
+      const b = document.createElement('button');
+      b.className = 'gift-trigger';
+      b.textContent = meta.btn;
+      b.addEventListener('click', () => triggerPaidGiftEffect(gid));
+      giftTray.appendChild(b);
+    });
+    giftTray.hidden = false;
+  }
+
+  /* ---------- Effect 1: 雪停的三秒・名字漫天 (snow_name) ---------- */
+  const snowNameFx = { active: false, t: 0, dur: 9.2, pts: [], name: '' };
+
+  function sampleNameSnowCoords(name) {
+    const label = (name || '你').trim().slice(0, 10) || '你';
+    const cw = 520, ch = 170;
+    const off = document.createElement('canvas');
+    off.width = cw; off.height = ch;
+    const c = off.getContext('2d');
+    c.fillStyle = '#000';
+    c.fillRect(0, 0, cw, ch);
+    c.fillStyle = '#fff';
+    const fontSize = label.length <= 2 ? 104 : (label.length <= 4 ? 80 : 56);
+    c.font = `400 ${fontSize}px "Songti TC", "Noto Serif TC", "PingFang TC", Georgia, serif`;
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    // Add generous spacing between characters so every stroke reads crisply
+    const spaced = label.length <= 4 ? Array.from(label).join(' ') : label;
+    c.fillText(spaced, cw / 2, ch / 2 + 4);
+    const data = c.getImageData(0, 0, cw, ch).data;
+    const raw = [];
+    const step = 4;
+    for (let y = 0; y < ch; y += step) {
+      for (let x = 0; x < cw; x += step) {
+        if (data[(y * cw + x) * 4] > 140) {
+          raw.push([(x - cw / 2) / (cw * 0.5), (y - ch / 2) / (cw * 0.5)]);
+        }
+      }
+    }
+    const maxPts = 320;
+    const picked = [];
+    const stride = Math.max(1, raw.length / maxPts);
+    for (let i = 0; i < raw.length && picked.length < maxPts; i += stride) {
+      const p = raw[Math.floor(i)];
+      picked.push({
+        nx: p[0], ny: p[1],
+        sx: Math.random(), sy: Math.random() * 0.9,
+        r: 1.05 + Math.random() * 0.85,
+        ph: Math.random() * Math.PI * 2,
+        driftX: (Math.random() - 0.5) * 90,
+        driftY: 60 + Math.random() * 140
+      });
+    }
+    return picked;
+  }
+
+  function startSnowNameEffect() {
+    ensureSharedAudio();
+    closeHeartbeatSecret();
+    const who = activePaidGift.to || greetingState.to || '你';
+    snowNameFx.name = who;
+    snowNameFx.pts = sampleNameSnowCoords(who);
+    snowNameFx.t = 0;
+    snowNameFx.active = true;
+    snowNameCaption.textContent = `雪停了，這三秒只屬於 ${who}`;
+    snowNameCaption.classList.add('show');
+    if (audioCtx) {
+      [392.0, 493.88, 587.33, 783.99].forEach((f, idx) => chime(f, 0.055, 2.6, idx * 0.14));
+    }
+  }
+
+  /* ---------- Effect 3: 極光雙子流星雨・署名星燈 (aurora_meteor) ---------- */
+  const signedLanternFx = { active: false, t: 0, label: '' };
+
+  function startAuroraMeteorEffect() {
+    ensureSharedAudio();
+    closeHeartbeatSecret();
+    snowNameFx.active = false;
+    snowNameCaption.classList.remove('show');
+    auroraThemeBtn.hidden = false;
+    setTheme('aurora', true);
+    auroraBoost = 1.65;
+    for (let i = 0; i < 24; i++) {
+      setTimeout(() => spawnMeteor(true), i * 165 + Math.random() * 75);
+    }
+    spawnBurst(originX, originY - treeScale * 0.65, 56, 260);
+    const fromN = activePaidGift.from || greetingState.from || '我';
+    const toN = activePaidGift.to || greetingState.to || '你';
+    signedLanternFx.label = `${fromN} ✦ ${toN}`;
+    signedLanternFx.t = 0;
+    signedLanternFx.active = true;
+    if (audioCtx) {
+      [587.33, 659.25, 783.99, 987.77, 1174.66].forEach((f, idx) => chime(f, 0.07, 1.8, idx * 0.11));
+    }
+    showWish(`✦ 極光與雙子流星雨已為「${signedLanternFx.label}」點亮夜空`, 4200);
+  }
+
+  /* ---------- Effect 2: 沒說出口的那句・心跳暗語 (heartbeat_secret) ---------- */
+  const heartbeatStage = document.getElementById('heartbeatStage');
+  const hbLampBtn = document.getElementById('hbLampBtn');
+  const hbProgArc = document.getElementById('hbProgArc');
+  const hbRing = document.getElementById('hbRing');
+  const hbCore = document.getElementById('hbCore');
+  const hbPrompt = document.getElementById('hbPrompt');
+  const hbSecret = document.getElementById('hbSecret');
+  const hbCloseBtn = document.getElementById('hbCloseBtn');
+
+  const hbState = { open: false, holding: false, prog: 0, unlocked: false, beatClock: 0 };
+
+  function playHeartbeatPulse(strength) {
+    const ac = ensureSharedAudio();
+    if (!ac) return;
+    const now = ac.currentTime;
+    const beat = (delay, freq, gainVal) => {
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + delay);
+      osc.frequency.exponentialRampToValueAtTime(34, now + delay + 0.18);
+      g.gain.setValueAtTime(0.0001, now + delay);
+      g.gain.exponentialRampToValueAtTime(gainVal, now + delay + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + delay + 0.22);
+      osc.connect(g); g.connect(ac.destination);
+      osc.start(now + delay); osc.stop(now + delay + 0.24);
+    };
+    const v = 0.10 + strength * 0.16;
+    beat(0, 68, v);
+    beat(0.18, 56, v * 0.78);
+    hbCore.style.transform = 'scale(1.22)';
+    hbRing.style.transform = 'scale(1.14)';
+    setTimeout(() => {
+      hbCore.style.transform = 'scale(1)';
+      hbRing.style.transform = 'scale(1)';
+    }, 170);
+  }
+
+  function startHeartbeatSecretEffect() {
+    ensureSharedAudio();
+    hbState.open = true;
+    hbState.holding = false;
+    hbState.prog = 0;
+    hbState.unlocked = false;
+    hbState.beatClock = 0;
+    const secretText = activePaidGift.secret || '其實今年最幸運的事，就是遇見你';
+    hbSecret.textContent = `「${secretText}」`;
+    hbSecret.style.opacity = '0';
+    hbSecret.style.filter = 'blur(8px)';
+    hbProgArc.style.strokeDashoffset = '452.4';
+    hbPrompt.textContent = '按住樹心這盞燈，別太早鬆手';
+    heartbeatStage.classList.add('open');
+    heartbeatStage.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeHeartbeatSecret() {
+    hbState.open = false;
+    hbState.holding = false;
+    heartbeatStage.classList.remove('open');
+    heartbeatStage.setAttribute('aria-hidden', 'true');
+  }
+
+  hbLampBtn.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    ensureSharedAudio();
+    hbState.holding = true;
+    if (!hbState.unlocked) {
+      playHeartbeatPulse(Math.max(0.25, hbState.prog));
+      hbState.beatClock = 0;
+    }
+  });
+  const releaseHb = () => {
+    if (!hbState.holding) return;
+    hbState.holding = false;
+    if (!hbState.unlocked && hbState.prog > 0.08) {
+      hbPrompt.textContent = '太早放手了，燈光害羞暗回去…再按久一點';
+    }
+  };
+  window.addEventListener('pointerup', releaseHb);
+  window.addEventListener('pointercancel', releaseHb);
+  hbCloseBtn.addEventListener('click', closeHeartbeatSecret);
+
+  function triggerPaidGiftEffect(gid) {
+    if (gid === 'snow_name') startSnowNameEffect();
+    else if (gid === 'heartbeat_secret') startHeartbeatSecretEffect();
+    else if (gid === 'aurora_meteor') startAuroraMeteorEffect();
+  }
+
+  function paidSnowFlow() {
+    if (!snowNameFx.active) return 1;
+    const t = snowNameFx.t;
+    const stop = smoothstep(t / 1.0);
+    const go = smoothstep((t - 7.1) / 1.4);
+    return 1 - stop * (1 - go);
+  }
+
+  function updatePaidEffects(dt) {
+    if (snowNameFx.active) {
+      snowNameFx.t += dt;
+      if (snowNameFx.t >= snowNameFx.dur - 1.2) {
+        snowNameCaption.classList.remove('show');
+      }
+      if (snowNameFx.t >= snowNameFx.dur) {
+        snowNameFx.active = false;
+      }
+    }
+    if (signedLanternFx.active) {
+      signedLanternFx.t += dt;
+    }
+    if (hbState.open && !hbState.unlocked) {
+      if (hbState.holding) {
+        hbState.prog = clamp(hbState.prog + dt / 2.6, 0, 1);
+        hbState.beatClock += dt;
+        if (hbState.beatClock >= 0.72) {
+          hbState.beatClock = 0;
+          playHeartbeatPulse(hbState.prog);
+        }
+        if (hbState.prog >= 1) {
+          hbState.unlocked = true;
+          hbPrompt.textContent = '✦ 這句沒說出口的話，現在只屬於你';
+          if (audioCtx) {
+            [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => chime(f, 0.08, 2.2, idx * 0.09));
+          }
+          spawnBurst(originX, originY, 48, 220);
+        }
+      } else {
+        hbState.prog = Math.max(0, hbState.prog - dt * 0.65);
+      }
+      hbProgArc.style.strokeDashoffset = String((452.4 * (1 - hbState.prog)).toFixed(1));
+      hbSecret.style.opacity = String(clamp(hbState.prog * 1.15, 0, 1).toFixed(3));
+      hbSecret.style.filter = `blur(${(8 * (1 - hbState.prog)).toFixed(1)}px)`;
+    }
+  }
+
+  function drawPaidEffects(time) {
+    // 1) Snow Name Freeze Particles (crisp glittering snow crystals, never blown out)
+    if (snowNameFx.active) {
+      const t = snowNameFx.t;
+      const gather = smoothstep((t - 0.7) / 2.3);
+      const disperse = smoothstep((t - 7.0) / 2.1);
+      const scaleW = Math.min(width * 0.46, 360);
+      const cy = height * 0.37;
+      const vis = smoothstep(t / 0.8) * (1 - disperse);
+
+      ctx.save();
+      // Subtle night-velvet backdrop glow behind the snow-name so it pops cleanly over the tree
+      if (vis > 0.02) {
+        const bg = ctx.createRadialGradient(originX, cy, 12, originX, cy, scaleW * 0.92);
+        bg.addColorStop(0, `rgba(3, 8, 18, ${0.68 * gather * vis})`);
+        bg.addColorStop(0.65, `rgba(3, 8, 18, ${0.26 * gather * vis})`);
+        bg.addColorStop(1, 'rgba(3, 8, 18, 0)');
+        ctx.fillStyle = bg;
+        ctx.beginPath(); ctx.ellipse(originX, cy, scaleW * 0.96, scaleW * 0.42, 0, 0, Math.PI * 2); ctx.fill();
+      }
+
+      for (let i = 0; i < snowNameFx.pts.length; i++) {
+        const pt = snowNameFx.pts[i];
+        const tx = originX + pt.nx * scaleW;
+        const ty = cy + pt.ny * scaleW;
+        let x = lerp(pt.sx * width, tx, gather);
+        let y = lerp(pt.sy * height, ty, gather);
+        if (disperse > 0) {
+          x += pt.driftX * disperse;
+          y += pt.driftY * disperse * disperse;
+        }
+        const tw = 0.74 + 0.26 * Math.sin(time * 3.6 + pt.ph);
+        const alpha = vis * tw;
+        if (alpha <= 0.01) continue;
+        // Soft delicate halo
+        ctx.fillStyle = `rgba(246, 214, 140, ${alpha * 0.24})`;
+        ctx.beginPath(); ctx.arc(x, y, pt.r * 2.1, 0, Math.PI * 2); ctx.fill();
+        // Crisp diamond snow crystal core
+        ctx.fillStyle = `rgba(255, 252, 242, ${alpha * 0.96})`;
+        ctx.beginPath(); ctx.arc(x, y, pt.r * 0.92, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // 2) Twin-Signed Sky Lantern (from Aurora Meteor Gift)
+    if (signedLanternFx.active) {
+      const rise = smoothstep(signedLanternFx.t / 3.2);
+      const lx = width - moonPos.x - 16 + Math.sin(time * 0.8) * 8;
+      const ly = lerp(originY + treeScale * 0.5, moonPos.y + 44, rise) + Math.cos(time * 1.1) * 5;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const aura = ctx.createRadialGradient(lx, ly, 2, lx, ly, 44);
+      aura.addColorStop(0, 'rgba(255, 245, 210, 0.92)');
+      aura.addColorStop(0.35, 'rgba(213, 179, 255, 0.45)');
+      aura.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath(); ctx.arc(lx, ly, 44, 0, Math.PI * 2); ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#fff5d8';
+      ctx.beginPath(); ctx.roundRect(lx - 8, ly - 11, 16, 20, 6); ctx.fill();
+      ctx.font = '600 12px "PingFang TC", "Noto Sans TC", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fff6df';
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowBlur = 6;
+      ctx.fillText(signedLanternFx.label, lx, ly + 25);
+      ctx.restore();
+    }
+  }
+
+  /* ---------- Gift Studio UI, Preview & Dual Checkout ---------- */
+  let selectedSku = 'bundle_all';
+  let currentOrderCode = '';
+
+  const giftToInput = document.getElementById('giftTo');
+  const giftFromInput = document.getElementById('giftFrom');
+  const giftMsgInput = document.getElementById('giftMsg');
+  const giftSecretInput = document.getElementById('giftSecret');
+  const giftSecretField = document.getElementById('giftSecretField');
+
+  function selectSku(sku) {
+    if (!PAYMENT_CONFIG.prices[sku]) return;
+    selectedSku = sku;
+    document.querySelectorAll('.tier-card').forEach(c => c.classList.toggle('selected', c.dataset.sku === sku));
+    const needsSecret = sku === 'bundle_all' || sku === 'heartbeat_secret';
+    giftSecretField.style.display = needsSecret ? '' : 'none';
+  }
+
+  document.querySelectorAll('.tier-card').forEach(c => c.addEventListener('click', () => selectSku(c.dataset.sku)));
+  document.querySelectorAll('.who-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.who-chip').forEach(x => x.classList.toggle('active', x === chip));
+      const map = { bundle: 'bundle_all', crush: 'heartbeat_secret', lover: 'aurora_meteor', friend: 'snow_name' };
+      selectSku(map[chip.dataset.who] || 'bundle_all');
+    });
+  });
+
+  function openPaidStudioModal() {
+    giftToInput.value = giftToInput.value || greetingState.to || '';
+    giftFromInput.value = giftFromInput.value || greetingState.from || '';
+    giftMsgInput.value = giftMsgInput.value || greetingState.msg || '';
+    document.querySelectorAll('[data-share-tab]').forEach(x => x.classList.toggle('active', x.dataset.shareTab === 'paidGiftTab'));
+    document.getElementById('freeShareTab').classList.remove('active');
+    document.getElementById('paidGiftTab').classList.add('active');
+    openModal('cardModal');
+  }
+
+  document.getElementById('lockStudioBtn').addEventListener('click', openPaidStudioModal);
+
+  function collectDraftOrder() {
+    const to = giftToInput.value.trim().slice(0, 16) || '你';
+    const from = giftFromInput.value.trim().slice(0, 16) || '我';
+    const msg = giftMsgInput.value.trim().slice(0, 80) || '願這盞冬夜裡的微光，陪你暖暖走過這一年';
+    const sec = giftSecretInput.value.trim().slice(0, 48) || '其實今年最幸運的事，就是遇見你';
+    const spec = PAYMENT_CONFIG.prices[selectedSku];
+    return {
+      v: 1,
+      sku: selectedSku,
+      to,
+      from,
+      msg,
+      gifts: spec.gifts.slice(),
+      sec: spec.gifts.includes('heartbeat_secret') ? sec : '',
+      th: currentTheme,
+      w: userWishStars.map(serializeWishToken).slice(0, 8)
+    };
+  }
+
+  // Free live preview right inside the 3D tree (works even during Lock Screen!)
+  document.getElementById('giftPreviewBtn').addEventListener('click', () => {
+    const draft = collectDraftOrder();
+    activePaidGift.previewing = true;
+    activePaidGift.gifts = draft.gifts;
+    activePaidGift.to = draft.to;
+    activePaidGift.from = draft.from;
+    activePaidGift.secret = draft.sec;
+    greetingState.to = draft.to;
+    greetingState.from = draft.from;
+    greetingState.msg = draft.msg;
+    subtitleEl.textContent = draft.msg;
+    toBadgeEl.textContent = `To ${draft.to}  ·  From ${draft.from}`;
+    toBadgeEl.hidden = false;
+
+    closeModal('cardModal');
+    // Temporarily lift lock/intro overlay for sender preview
+    lockOverlay.classList.add('hidden');
+    document.body.classList.remove('is-locked');
+    if (introActive) finishIntroToTree();
+    else startTreeLoop();
+
+    previewBanner.hidden = false;
+    renderGiftTray();
+    setTimeout(() => triggerPaidGiftEffect(draft.gifts[0]), 650);
+    showWish('✦ 預覽模式：點下方金色禮物按鈕可試看每一款特效！', 4000);
+  });
+
+  document.getElementById('previewCheckoutBtn').addEventListener('click', () => {
+    openCheckoutModal();
+  });
+
+  document.getElementById('previewExitBtn').addEventListener('click', () => {
+    activePaidGift.previewing = false;
+    previewBanner.hidden = true;
+    closeHeartbeatSecret();
+    snowNameFx.active = false;
+    snowNameCaption.classList.remove('show');
+    renderGiftTray();
+    if (!hasPreviewBypass() && !isChristmasDayNow()) {
+      initLockGate();
+    }
+  });
+
+  function genOrderCode() {
+    const chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+    let s = '';
+    for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return 'XMAS-' + s;
+  }
+
+  function openCheckoutModal() {
+    const draft = collectDraftOrder();
+    const spec = PAYMENT_CONFIG.prices[draft.sku];
+    if (!currentOrderCode) currentOrderCode = genOrderCode();
+    document.getElementById('checkoutOrderCode').textContent = currentOrderCode;
+    document.getElementById('checkoutSummaryText').textContent =
+      `方案：${spec.label}（${spec.cny} / ${spec.usd}）· 送給 ${draft.to}（署名 ${draft.from}）`;
+    document.getElementById('stripeLinkOut').classList.remove('show');
+
+    const stripeBtn = document.getElementById('stripePayBtn');
+    const stripeNote = document.getElementById('stripeStatusNote');
+    if (!PAYMENT_CONFIG.workerBaseUrl) {
+      stripeBtn.textContent = 'Stripe 自動結帳準備中（先用左邊掃碼）';
+      stripeBtn.disabled = true;
+      stripeBtn.style.opacity = '0.55';
+      stripeNote.textContent = '線上自動結帳開通中；現在可以直接切回左邊「掃碼付款」，掃碼後馬上為你簽發正版專屬連結！';
+    } else {
+      stripeBtn.textContent = `前往 Stripe 付款（${spec.cny}）`;
+      stripeBtn.disabled = false;
+      stripeBtn.style.opacity = '1';
+      stripeNote.textContent = '支援支付寶（Alipay）、Apple Pay 與國際信用卡，付款完成自動跳回並領取專屬防偽連結。若微信內無法跳轉支付寶，請點右上角「用瀏覽器開啟」。';
+    }
+
+    closeModal('cardModal');
+    openModal('checkoutModal');
+  }
+
+  document.getElementById('giftCheckoutOpenBtn').addEventListener('click', openCheckoutModal);
+
+  document.getElementById('copyOrderInfoBtn').addEventListener('click', async () => {
+    const draft = collectDraftOrder();
+    draft.oid = currentOrderCode;
+    const encoded = bytesToB64u(new TextEncoder().encode(JSON.stringify(draft)));
+    const spec = PAYMENT_CONFIG.prices[draft.sku];
+    const text = `【聖誕樹禮物訂單 ${currentOrderCode}】\n方案：${spec.label}（${spec.cny}）\n給：${draft.to}｜署名：${draft.from}\nXMAS_ORDER:${encoded}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      showWish(`✦ 訂單 ${currentOrderCode} 已複製！私訊發給作者核對收款即可領取專屬連結`, 4600);
+    } catch (_) {
+      prompt('請全選複製以下訂單資料傳給作者：', text);
+    }
+  });
+
+  document.getElementById('stripePayBtn').addEventListener('click', async () => {
+    if (!PAYMENT_CONFIG.workerBaseUrl) return;
+    const draft = collectDraftOrder();
+    draft.oid = currentOrderCode;
+    const btn = document.getElementById('stripePayBtn');
+    btn.disabled = true;
+    btn.textContent = '正在建立付款頁…';
+    try {
+      const resp = await fetch(PAYMENT_CONFIG.workerBaseUrl.replace(/\/$/, '') + '/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ draft, returnUrl: location.origin + location.pathname })
+      });
+      const data = await resp.json();
+      if (!resp.ok || !data.url) throw new Error(data.error || '建立結帳失敗');
+      location.href = data.url;
+    } catch (err) {
+      showWish('無法連線至自動結帳，請先改用左邊掃碼付款：' + err.message, 4400);
+      btn.disabled = false;
+      btn.textContent = '前往 Stripe 付款';
+    }
+  });
+
+  document.getElementById('stripeLookupBtn').addEventListener('click', async () => {
+    const code = document.getElementById('lookupCodeInput').value.trim().toUpperCase();
+    if (!code) { showWish('請先輸入取件碼（例如 XMAS-8492）', 2400); return; }
+    if (!PAYMENT_CONFIG.workerBaseUrl) { showWish('掃碼訂單請直接向作者領取已簽章的專屬連結喔！', 3200); return; }
+    try {
+      const resp = await fetch(PAYMENT_CONFIG.workerBaseUrl.replace(/\/$/, '') + '/api/lookup?oid=' + encodeURIComponent(code));
+      const data = await resp.json();
+      if (!resp.ok || !data.token) throw new Error(data.error || '查無已付款訂單');
+      showDeliveredSignedLink(data.token);
+    } catch (err) {
+      showWish('查詢失敗：' + err.message, 3200);
+    }
+  });
+
+  function showDeliveredSignedLink(token) {
+    const baseClean = location.origin && location.origin !== 'null'
+      ? (location.origin + location.pathname)
+      : location.href.split('#')[0].split('?')[0];
+    const url = baseClean + '#g=' + token;
+    document.getElementById('deliveredLinkBox').textContent = url;
+    closeModal('checkoutModal');
+    openModal('deliveredModal');
+    document.getElementById('deliveredCopyBtn').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+        showWish('✦ 專屬防偽連結已複製！快傳給對方，12/25 00:00 準時解鎖', 4400);
+      } catch (_) {
+        showWish('請長按上方連結複製分享', 3200);
+      }
+    };
+  }
+
+  async function checkStripeReturn() {
+    const q = new URLSearchParams(location.search);
+    const sid = q.get('session_id');
+    if (!sid || !PAYMENT_CONFIG.workerBaseUrl) return;
+    try {
+      const resp = await fetch(PAYMENT_CONFIG.workerBaseUrl.replace(/\/$/, '') + '/api/claim?session_id=' + encodeURIComponent(sid));
+      const data = await resp.json();
+      if (resp.ok && data.token) {
+        try { history.replaceState(null, '', location.pathname + '#g=' + data.token); } catch (_) {}
+        await loadSignedGiftFromHash();
+        showDeliveredSignedLink(data.token);
+      }
+    } catch (_) {}
+  }
+
+  async function loadSignedGiftFromHash() {
+    const raw = location.hash.replace(/^#/, '');
+    const params = new URLSearchParams(raw);
+    const token = params.get('g');
+    if (!token) {
+      activePaidGift.verified = false;
+      activePaidGift.gifts = [];
+      renderGiftTray();
+      return;
+    }
+    const verified = await verifySignedGiftToken(token);
+    if (!verified) {
+      activePaidGift.verified = false;
+      activePaidGift.gifts = [];
+      renderGiftTray();
+      return;
+    }
+    activePaidGift.verified = true;
+    activePaidGift.previewing = false;
+    activePaidGift.gifts = verified.gifts;
+    activePaidGift.to = verified.to || '';
+    activePaidGift.from = verified.from || '';
+    activePaidGift.secret = verified.sec || '';
+    activePaidGift.oid = verified.oid || '';
+
+    // Apply verified payload directly into greeting, theme, and wish stars
+    greetingState.to = verified.to || '';
+    greetingState.from = verified.from || '';
+    greetingState.msg = verified.msg || '';
+    greetingState.hasCustom = Boolean(greetingState.to || greetingState.from || greetingState.msg);
+    subtitleEl.textContent = greetingState.msg || '願這盞冬夜裡的微光，陪你暖暖走過這一年';
+    if (greetingState.to || greetingState.from) {
+      toBadgeEl.textContent = (greetingState.to && greetingState.from)
+        ? `To ${greetingState.to}  ·  From ${greetingState.from}  ·  ✦ 專屬禮物`
+        : `來自 ${greetingState.from || greetingState.to} 的專屬禮物`;
+      toBadgeEl.hidden = false;
+    }
+    if (verified.th && THEMES[verified.th]) {
+      if (verified.th === 'aurora') auroraThemeBtn.hidden = false;
+      setTheme(verified.th, true);
+    }
+    if (Array.isArray(verified.w) && verified.w.length) {
+      userWishStars.length = 0;
+      verified.w.slice(0, 10).forEach((tok, i) => {
+        const parsed = parseWishToken(String(tok));
+        if (parsed.text) addWishStarObj(parsed.text, parsed.author, i);
+      });
+    }
+    renderGiftTray();
+    if (christmasLocked) updateLockCountdown();
+  }
+
+  /* =========================================================================
      BOOTSTRAP
      ========================================================================= */
   applyGreetingFromHash();
@@ -5457,11 +6656,13 @@
       nodes[i].cx = tg.x; nodes[i].cy = tg.y; nodes[i].cz = tg.z;
     }
   }
-  window.addEventListener('hashchange', applyGreetingFromHash);
+  window.addEventListener('hashchange', () => { applyGreetingFromHash(); loadSignedGiftFromHash(); });
 
   // Start in Act 1 (with Christmas Day Countdown Lock when not 12/25)
   resizeIntro();
   initLockGate();
+  loadSignedGiftFromHash();
+  checkStripeReturn();
   iLastTs = performance.now();
   introRafId = requestAnimationFrame(introTick);
 })();

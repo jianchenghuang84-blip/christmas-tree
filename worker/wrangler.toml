@@ -1,0 +1,8 @@
+name = "christmas-tree-pay"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+# 執行 `wrangler kv namespace create GIFT_ORDERS` 後把回傳的 id 填在下方：
+[[kv_namespaces]]
+binding = "GIFT_ORDERS"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
