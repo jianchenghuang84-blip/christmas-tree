@@ -16,7 +16,7 @@ const fs = require('fs');
 const path = require('path');
 
 const PRIV_KEY_PATH = path.join(process.env.HOME || '', '.config/christmas-tree/ecdsa-private.jwk');
-const SITE_URL = process.env.XMAS_SITE_URL || 'https://jianchenghuang84-blip.github.io/christmas-tree/';
+const SITE_URL = process.env.XMAS_SITE_URL || 'https://cat-xmas-2026.pages.dev/';
 
 const ALL_GIFTS = [
   'snow_name',
