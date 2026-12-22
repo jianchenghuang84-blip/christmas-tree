@@ -804,8 +804,10 @@
       margin-bottom: 12px;
     }
     .qr-box img {
-      width: min(210px, 65vw);
-      max-height: 240px;
+      width: auto;
+      height: auto;
+      max-width: min(230px, 68vw);
+      max-height: 270px;
       object-fit: contain;
       border-radius: 12px;
       background: #ffffff;
@@ -1976,7 +1978,7 @@
       <p id="checkoutSummaryText"></p>
 
       <div class="tabs" data-tab-group="pay">
-        <button class="tab-btn active" data-pay-tab="payQrTab">掃碼付款（微信／支付寶）</button>
+        <button class="tab-btn active" data-pay-tab="payQrTab">掃碼付款（微信支付）</button>
         <button class="tab-btn" data-pay-tab="payStripeTab">線上自動結帳（Stripe）</button>
       </div>
 
@@ -1990,8 +1992,8 @@
           <div class="order-code-pill" id="checkoutOrderCode">XMAS-0000</div>
         </div>
         <p style="font-size:12.5px;margin-bottom:10px">
-          1. 掃描上方收款碼支付對應金額，並備註訂單碼。<br>
-          2. 點下方「複製訂單資料」私訊發給作者，核對後立即回傳<strong>防偽簽章專屬連結</strong>（支援 12/25 00:00 自動解鎖）。
+          1. 長按或掃描上方微信收款碼支付對應金額，並備註訂單碼。<br>
+          2. 點下方「複製訂單資料」私訊發給作者（抖音「科技小貓」），核對後立即回傳<strong>防偽簽章專屬連結</strong>（支援 12/25 00:00 自動解鎖）。
         </p>
         <div class="modal-actions">
           <button class="btn" data-close="checkoutModal">返回修改</button>
