@@ -268,6 +268,170 @@
     .intro-skip:hover { color: rgba(247, 238, 220, 0.84); }
 
     /* =====================================================================
+       CHRISTMAS DAY COUNTDOWN LOCK OVERLAY (12/25 ONLY)
+       ===================================================================== */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      pointer-events: auto;
+      opacity: 1;
+      transition: opacity 1.1s ease, transform 1.1s ease;
+    }
+
+    .lock-overlay.hidden {
+      display: none;
+    }
+
+    .lock-overlay.unlocking {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .lock-card {
+      width: min(440px, 100%);
+      padding: 30px 24px 26px;
+      border-radius: 26px;
+      border: 1px solid rgba(244, 201, 122, 0.34);
+      background: rgba(6, 13, 24, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 246, 224, 0.14);
+      text-align: center;
+      color: var(--ivory);
+    }
+
+    .lock-emblem {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 201, 122, 0.45);
+      background: radial-gradient(circle at 50% 35%, rgba(244, 201, 122, 0.24), rgba(10, 20, 34, 0.55));
+      box-shadow: 0 0 28px rgba(244, 201, 122, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--amber);
+      animation: lockGlow 2.8s ease-in-out infinite;
+    }
+
+    @keyframes lockGlow {
+      0%, 100% { box-shadow: 0 0 22px rgba(244, 201, 122, 0.22); transform: translateY(0); }
+      50% { box-shadow: 0 0 36px rgba(244, 201, 122, 0.48); transform: translateY(-2px); }
+    }
+
+    .lock-emblem svg { width: 25px; height: 25px; }
+
+    .lock-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    .lock-title {
+      margin: 0 0 10px;
+      font-family: "Songti TC", "Noto Serif TC", "PMingLiU", "PingFang TC", Georgia, serif;
+      font-size: clamp(20px, 5vw, 24px);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      line-height: 1.45;
+      color: #fff8ea;
+      text-shadow: 0 0 24px rgba(244, 201, 122, 0.28);
+    }
+
+    .lock-desc {
+      margin: 0 0 22px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      letter-spacing: 0.06em;
+      color: rgba(247, 238, 220, 0.78);
+    }
+
+    .lock-timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .lock-unit {
+      padding: 12px 6px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(244, 201, 122, 0.22);
+      background: rgba(4, 10, 20, 0.56);
+    }
+
+    .lock-num {
+      display: block;
+      font-family: "Cormorant Garamond", "Georgia", serif;
+      font-size: clamp(26px, 6.5vw, 34px);
+      font-weight: 600;
+      line-height: 1.05;
+      color: #fff6df;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 16px rgba(244, 201, 122, 0.35);
+    }
+
+    .lock-label {
+      display: block;
+      margin-top: 4px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: rgba(244, 201, 122, 0.82);
+    }
+
+    .lock-btn {
+      border: 1px solid rgba(244, 201, 122, 0.58);
+      background: linear-gradient(135deg, rgba(244, 201, 122, 0.22), rgba(216, 155, 68, 0.14));
+      color: #fff7e2;
+      font-family: "Songti TC", "Noto Serif TC", "PingFang TC", serif;
+      font-size: 14.5px;
+      letter-spacing: 0.16em;
+      padding: 11px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4), 0 0 22px rgba(244, 201, 122, 0.18);
+      transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .lock-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(244, 201, 122, 0.92);
+      background: linear-gradient(135deg, rgba(244, 201, 122, 0.34), rgba(216, 155, 68, 0.24));
+    }
+
+    .lock-footnote {
+      margin: 14px 0 0;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: rgba(247, 238, 220, 0.52);
+    }
+
+    .lock-notice {
+      margin-top: 10px;
+      min-height: 18px;
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+    }
+
+    body.is-locked .intro-whisper,
+    body.is-locked .intro-skip,
+    body.is-locked .intro-actions,
+    body.is-locked .intro-blessing {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* =====================================================================
        ACT 2: 3D INTERACTIVE STARLIGHT CHRISTMAS TREE & 8 EASTER EGGS
        ===================================================================== */
     #scene {
@@ -1067,6 +1231,31 @@
     </div>
 
     <button class="intro-skip" id="introSkipBtn">直接看樹 ▸</button>
+  </div>
+
+  <!-- CHRISTMAS DAY ONLY COUNTDOWN LOCK -->
+  <div class="lock-overlay hidden" id="lockOverlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-card">
+      <div class="lock-emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="11" width="14" height="10" rx="2.5"></rect>
+          <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+          <circle cx="12" cy="16" r="1.3" fill="currentColor"></circle>
+        </svg>
+      </div>
+      <div class="lock-eyebrow">CHRISTMAS DAY ONLY · 12.25 限定</div>
+      <h1 class="lock-title" id="lockTitle">這棵聖誕樹，只在聖誕節那天點亮</h1>
+      <p class="lock-desc" id="lockDesc">窗霜背後藏著一場流金開場與 8 個冬夜彩蛋，還能掛上祝福送給想念的人。</p>
+      <div class="lock-timer" aria-label="距離聖誕節解鎖倒數">
+        <div class="lock-unit"><span class="lock-num" id="lockDays">00</span><span class="lock-label">天</span></div>
+        <div class="lock-unit"><span class="lock-num" id="lockHours">00</span><span class="lock-label">時</span></div>
+        <div class="lock-unit"><span class="lock-num" id="lockMins">00</span><span class="lock-label">分</span></div>
+        <div class="lock-unit"><span class="lock-num" id="lockSecs">00</span><span class="lock-label">秒</span></div>
+      </div>
+      <button class="lock-btn" id="lockSaveBtn">先收藏連結 · 12/25 回來點亮 ✦</button>
+      <div class="lock-notice" id="lockNotice" role="status" aria-live="polite"></div>
+      <p class="lock-footnote" id="lockFootnote">將於 12 月 25 日 00:00 準時解鎖，僅限聖誕節當天開啟</p>
+    </div>
   </div>
 
   <!-- ACT 2: Full 3D Interactive Starlight Christmas Tree with 8 Easter Eggs -->
@@ -2520,7 +2709,7 @@
   let iPtrDown = false, iLastX = 0, iLastY = 0;
 
   introCanvas.addEventListener('pointerdown', (e) => {
-    if (!e.isPrimary) return;
+    if (!e.isPrimary || christmasLocked) return;
     ensureIntroAudio();
     iPtrDown = true;
     iLastX = e.clientX;
@@ -4911,7 +5100,10 @@
 
   document.getElementById('cardApplyBtn').addEventListener('click', async () => {
     const hash = buildShareHash();
-    const url = location.href.split('#')[0] + (hash ? '#' + hash : '');
+    const baseClean = location.origin && location.origin !== 'null'
+      ? (location.origin + location.pathname)
+      : location.href.split('#')[0].split('?')[0];
+    const url = baseClean + (hash ? '#' + hash : '');
     try { history.replaceState(null, '', hash ? '#' + hash : location.pathname + location.search); } catch (_) {}
     applyGreetingFromHash();
     linkOut.textContent = url;
@@ -5130,6 +5322,128 @@
   });
 
   /* =========================================================================
+     CHRISTMAS DAY ONLY COUNTDOWN LOCK (12/25 00:00 - 23:59:59)
+     ========================================================================= */
+  const lockOverlay = document.getElementById('lockOverlay');
+  const lockTitle = document.getElementById('lockTitle');
+  const lockDesc = document.getElementById('lockDesc');
+  const lockFootnote = document.getElementById('lockFootnote');
+  const lockDays = document.getElementById('lockDays');
+  const lockHours = document.getElementById('lockHours');
+  const lockMins = document.getElementById('lockMins');
+  const lockSecs = document.getElementById('lockSecs');
+  const lockSaveBtn = document.getElementById('lockSaveBtn');
+  const lockNotice = document.getElementById('lockNotice');
+
+  let christmasLocked = false;
+  let lockIntervalId = 0;
+
+  function hasPreviewBypass() {
+    const q = new URLSearchParams(location.search);
+    const h = new URLSearchParams(location.hash.replace(/^#/, ''));
+    return q.get('preview') === '1' || h.get('preview') === '1';
+  }
+
+  function isChristmasDayNow(now = new Date()) {
+    return now.getMonth() === 11 && now.getDate() === 25;
+  }
+
+  function getNextChristmasTarget(now = new Date()) {
+    const year = now.getFullYear();
+    const thisXmas = new Date(year, 11, 25, 0, 0, 0);
+    if (now < thisXmas) return thisXmas;
+    return new Date(year + 1, 11, 25, 0, 0, 0);
+  }
+
+  function updateLockCountdown() {
+    const now = new Date();
+    if (hasPreviewBypass() || isChristmasDayNow(now)) {
+      if (christmasLocked) {
+        christmasLocked = false;
+        clearInterval(lockIntervalId);
+        document.body.classList.remove('is-locked');
+        lockOverlay.classList.add('unlocking');
+        setTimeout(() => {
+          lockOverlay.classList.add('hidden');
+          lockOverlay.classList.remove('unlocking');
+          enterIntroState('FROSTED');
+        }, 1100);
+      }
+      return;
+    }
+
+    const target = getNextChristmasTarget(now);
+    const diff = Math.max(0, Math.floor((target - now) / 1000));
+    const d = Math.floor(diff / 86400);
+    const h = Math.floor((diff % 86400) / 3600);
+    const m = Math.floor((diff % 3600) / 60);
+    const s = diff % 60;
+    lockDays.textContent = String(d).padStart(2, '0');
+    lockHours.textContent = String(h).padStart(2, '0');
+    lockMins.textContent = String(m).padStart(2, '0');
+    lockSecs.textContent = String(s).padStart(2, '0');
+
+    const { to, from } = greetingState;
+    if (now.getMonth() === 11 && now.getDate() > 25) {
+      lockTitle.textContent = '今年的聖誕樹已暫時沉睡';
+      lockDesc.textContent = '這份冬夜星光只在每年聖誕節點亮，明年 12 月 25 日再回來擦開窗霜吧。';
+      lockFootnote.textContent = `將於 ${target.getFullYear()} 年 12 月 25 日 00:00 再度開啟`;
+    } else if (from && to) {
+      lockTitle.textContent = `${from} 給 ${to} 的聖誕樹正在倒數`;
+      lockDesc.textContent = '裡頭藏著一場流金開場、專屬祝福與 8 個冬夜彩蛋，聖誕節當天才能打開。';
+      lockFootnote.textContent = '將於 12 月 25 日 00:00 準時解鎖，僅限聖誕節當天開啟';
+    } else if (from) {
+      lockTitle.textContent = `${from} 提前藏了一棵聖誕樹給你`;
+      lockDesc.textContent = '裡頭藏著一場流金開場、專屬祝福與 8 個冬夜彩蛋，聖誕節當天才能打開。';
+      lockFootnote.textContent = '將於 12 月 25 日 00:00 準時解鎖，僅限聖誕節當天開啟';
+    } else {
+      lockTitle.textContent = '這棵聖誕樹，只在聖誕節那天點亮';
+      lockDesc.textContent = '窗霜背後藏著一場流金開場與 8 個冬夜彩蛋，還能掛上祝福送給想念的人。';
+      lockFootnote.textContent = '將於 12 月 25 日 00:00 準時解鎖，僅限聖誕節當天開啟';
+    }
+  }
+
+  lockSaveBtn.addEventListener('click', async () => {
+    const cleanUrl = location.origin === 'null' ? location.href : (location.origin + location.pathname + location.hash);
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      try {
+        await navigator.share({
+          title: '12/25 限定解鎖 · 冬夜星光聖誕樹',
+          text: '這棵聖誕樹只在聖誕節那天打開，先存好連結，12/25 準時來看 ✦',
+          url: cleanUrl
+        });
+        lockNotice.textContent = '✦ 已開啟分享，記得 12 月 25 日回來點亮它！';
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(cleanUrl);
+      lockNotice.textContent = '✦ 連結已複製！存進備忘錄或聊天室，12/25 準時回來擦開窗霜';
+    } catch (_) {
+      lockNotice.textContent = '✦ 記得加入瀏覽器書籤，12 月 25 日 00:00 準時解鎖';
+    }
+  });
+
+  function initLockGate() {
+    if (hasPreviewBypass() || isChristmasDayNow()) {
+      christmasLocked = false;
+      document.body.classList.remove('is-locked');
+      lockOverlay.classList.add('hidden');
+      enterIntroState('FROSTED');
+    } else {
+      christmasLocked = true;
+      document.body.classList.add('is-locked');
+      lockOverlay.classList.remove('hidden', 'unlocking');
+      enterIntroState('FROSTED');
+      updateLockCountdown();
+      clearInterval(lockIntervalId);
+      lockIntervalId = setInterval(updateLockCountdown, 1000);
+    }
+  }
+
+  /* =========================================================================
      BOOTSTRAP
      ========================================================================= */
   applyGreetingFromHash();
@@ -5144,9 +5458,9 @@
   }
   window.addEventListener('hashchange', applyGreetingFromHash);
 
-  // Start in Act 1 (Frosted Window -> Golden「聖誕快樂」-> 3D Tree)
+  // Start in Act 1 (with Christmas Day Countdown Lock when not 12/25)
   resizeIntro();
-  enterIntroState('FROSTED');
+  initLockGate();
   iLastTs = performance.now();
   introRafId = requestAnimationFrame(introTick);
 })();
